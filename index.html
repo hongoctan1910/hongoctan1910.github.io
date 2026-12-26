@@ -1,0 +1,4275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ Ngọc Tấn — BIM Portfolio</title>
+  <style>
+    /* ============================================================
+       0. CSS VARIABLES & RESET
+       ============================================================ */
+    :root {
+      --moss-50:  #f2f5f2;
+      --moss-100: #e2ece1;
+      --moss-200: #c5d8c3;
+      --moss-300: #a8c4a6;
+      --moss-400: #8daa8a; /* Exact color from uploaded sample: #8daa8a */
+      --moss-500: #759672;
+      --moss-600: #5a7c57;
+      --moss-700: #425f40;
+      --moss-800: #2f442d;
+      --moss-900: #1c2b1b;
+      --bg:       #f5f7f4;
+      --card-bg:  #ffffff;
+      --text:     #243324;
+      --text-sub: #596b58;
+      --accent:   #6d8e6a;
+      --accent-h: #567753;
+      --radius:   12px;
+      --shadow:   0 2px 14px rgba(40, 60, 40, 0.06);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ============================================================
+       1. HEADER / TOP BAR
+       ============================================================ */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--moss-700);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 60px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+    .top-bar .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+    .top-bar .logo span { color: var(--moss-200); }
+
+    /* Language toggle */
+    .lang-toggle {
+      display: flex;
+      gap: 4px;
+      background: rgba(255,255,255,.12);
+      border-radius: 8px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,.65);
+      font-size: .85rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: var(--moss-700);
+    }
+
+    /* ============================================================
+       2. NAV TABS
+       ============================================================ */
+    .nav-tabs {
+      display: flex;
+      gap: 2px;
+      background: var(--moss-600);
+      padding: 0 32px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,.7);
+      font-size: .9rem;
+      font-weight: 600;
+      padding: 14px 24px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: all .2s;
+    }
+    .nav-tab:hover { color: #fff; background: rgba(255,255,255,.06); }
+    .nav-tab.active {
+      color: #fff;
+      border-bottom-color: var(--moss-200);
+      background: rgba(255,255,255,.08);
+    }
+
+    /* ============================================================
+       3. MAIN CONTENT AREA
+       ============================================================ */
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    .tab-panel { display: none; animation: fadeUp .35s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       4. CARDS & SECTIONS
+       ============================================================ */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      font-size: 1.4rem;
+      color: var(--moss-700);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card h2 .icon {
+      width: 28px; height: 28px;
+      background: var(--moss-100);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--moss-600);
+      margin: 20px 0 10px;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--moss-800);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--moss-200);
+    }
+
+    /* ============================================================
+       5. ABOUT ME — TWO COLUMN LAYOUT
+       ============================================================ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+    .avatar-box {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: var(--moss-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 4px solid var(--moss-300);
+    }
+    .avatar-box img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .avatar-placeholder {
+      color: var(--moss-400);
+      font-size: .85rem;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .info-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--moss-100);
+      vertical-align: top;
+    }
+    .info-table td:first-child {
+      width: 160px;
+      font-weight: 600;
+      color: var(--moss-600);
+    }
+
+    /* Tags / Badges */
+    .badge {
+      display: inline-block;
+      background: var(--moss-100);
+      color: var(--moss-700);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: .8rem;
+      font-weight: 600;
+      margin: 3px 4px 3px 0;
+    }
+
+    /* Timeline for experience */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      background: var(--moss-200);
+    }
+    .timeline-item { position: relative; margin-bottom: 24px; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      top: 6px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--moss-200);
+    }
+    .timeline-date {
+      font-size: .8rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .timeline-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--moss-800);
+    }
+    .timeline-subtitle {
+      font-size: .9rem;
+      color: var(--text-sub);
+    }
+    .timeline-desc {
+      font-size: .85rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+    .timeline-list {
+      margin: 6px 0 0 18px;
+      padding: 0;
+      font-size: .87rem;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+    .timeline-list li { margin-bottom: 4px; }
+
+    /* Skills bars */
+    .skill-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 11px;
+    }
+    .skill-label {
+      width: 225px;
+      flex-shrink: 0;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--moss-700);
+    }
+    .skill-bar {
+      flex: 1;
+      height: 10px;
+      background: var(--moss-100);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--moss-400), var(--moss-600));
+      border-radius: 5px;
+      transition: width .8s ease;
+    }
+    .skill-level {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--moss-700);
+      min-width: 195px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .skill-row { flex-wrap: wrap; gap: 6px; }
+      .skill-label { width: 100%; }
+      .skill-level { min-width: auto; text-align: left; }
+    }
+
+    /* ============================================================
+       6. PROJECT GALLERY
+       ============================================================ */
+    .project-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+    .project-header {
+      background: var(--moss-600);
+      color: #fff;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .project-header h3 {
+      font-size: 1.15rem;
+      margin: 0;
+      color: #fff;
+    }
+    .project-header .toggle-icon {
+      font-size: 1.2rem;
+      transition: transform .3s;
+    }
+    .project-header.open .toggle-icon { transform: rotate(180deg); }
+    .project-body {
+      padding: 24px 28px;
+      display: none;
+    }
+    .project-body.open { display: block; }
+    .project-tag {
+      display: inline-block;
+      background: var(--moss-100);
+      color: var(--moss-700);
+      padding: 3px 12px;
+      border-radius: 16px;
+      font-size: .75rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* Image Grid */
+    .img-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .img-grid.g3 { grid-template-columns: repeat(3, 1fr); }
+    .img-grid.g2 { grid-template-columns: repeat(2, 1fr); }
+    .img-grid.g4 { grid-template-columns: repeat(4, 1fr); }
+    .img-grid.g5 { grid-template-columns: repeat(5, 1fr); }
+    .img-grid.g-other {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .img-grid.g-other > .gallery-item:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      width: calc(50% - 8px);
+      justify-self: center;
+    }
+    @media (max-width: 768px) {
+      .img-grid.g3, .img-grid.g4, .img-grid.g5 { grid-template-columns: repeat(2, 1fr); }
+      .img-grid.g-other { grid-template-columns: 1fr; }
+      .img-grid.g-other > .gallery-item:last-child:nth-child(odd) {
+        grid-column: auto;
+        width: 100%;
+      }
+    }
+
+    .img-placeholder {
+      background: var(--moss-50);
+      border: 2px dashed var(--moss-200);
+      border-radius: 8px;
+      aspect-ratio: 16/10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--moss-400);
+      font-size: .78rem;
+      text-align: center;
+      padding: 12px;
+      transition: border-color .2s;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+    .img-placeholder:hover { border-color: var(--accent); }
+    .img-placeholder .ph-icon { font-size: 1.6rem; margin-bottom: 6px; }
+    .img-placeholder img {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    /* Interactive Gallery Items */
+    .gallery-item {
+      background: #fff;
+      border: 1px solid var(--moss-200);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(66, 95, 64, .14);
+      border-color: var(--moss-400);
+    }
+    .gallery-thumb {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background: var(--moss-50);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gallery-item:hover .gallery-thumb img {
+      transform: scale(1.06);
+    }
+    .gallery-thumb .zoom-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      font-size: .75rem;
+      padding: 3px 8px;
+      border-radius: 12px;
+      opacity: 0;
+      transition: opacity .2s;
+      pointer-events: none;
+    }
+    .gallery-item:hover .gallery-thumb .zoom-badge {
+      opacity: 1;
+    }
+    .gallery-caption {
+      padding: 9px 12px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--moss-700);
+      background: #fff;
+      border-top: 1px solid var(--moss-100);
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    /* ============================================================
+       7. AUTOMATION SECTION
+       ============================================================ */
+    .auto-sub-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--moss-100);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+    .auto-sub-tab {
+      border: none;
+      background: transparent;
+      color: var(--moss-600);
+      font-size: .85rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .2s;
+    }
+    .auto-sub-tab.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .auto-panel { display: none; animation: fadeUp .3s ease; }
+    .auto-panel.active { display: block; }
+
+    .tool-card {
+      background: var(--moss-50);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .tool-card { flex-direction: column; }
+    }
+    .tool-card .tool-visual {
+      width: 260px;
+      min-width: 260px;
+    }
+    .tool-card .tool-info { flex: 1; }
+    .tool-card .tool-info h4 {
+      font-size: 1rem;
+      color: var(--moss-700);
+      margin-bottom: 6px;
+    }
+    .tool-card .tool-info p {
+      font-size: .85rem;
+      color: var(--text-sub);
+    }
+
+    .video-placeholder {
+      background: var(--moss-100);
+      border: 2px dashed var(--moss-300);
+      border-radius: 8px;
+      aspect-ratio: 16/9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--moss-500);
+      font-size: .8rem;
+      text-align: center;
+      cursor: pointer;
+    }
+    .video-placeholder .ph-icon { font-size: 2rem; margin-bottom: 6px; }
+
+    /* Revit API Compact Tool List (Icon - Name - Description - Code) */
+    .api-panel-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .api-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--moss-200);
+      background: var(--moss-50);
+      color: var(--moss-700);
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .api-filter-pill:hover {
+      background: var(--moss-100);
+      border-color: var(--moss-400);
+    }
+    .api-filter-pill.active {
+      background: var(--moss-700);
+      border-color: var(--moss-700);
+      color: #fff;
+    }
+    .api-filter-count {
+      font-size: .72rem;
+      padding: 1px 7px;
+      border-radius: 10px;
+      background: rgba(66, 95, 64, 0.12);
+      color: var(--moss-700);
+    }
+    .api-filter-pill.active .api-filter-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .api-panel-group {
+      margin-bottom: 18px;
+      border: 1px solid var(--moss-200);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .api-panel-group:last-child { margin-bottom: 0; }
+
+    .api-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 18px;
+      background: linear-gradient(90deg, var(--moss-600), var(--moss-700));
+      color: #fff;
+      cursor: pointer;
+      user-select: none;
+    }
+    .api-panel-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .92rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .api-panel-badge {
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--moss-50);
+    }
+    .api-panel-chev {
+      font-size: .78rem;
+      opacity: .85;
+      transition: transform .22s ease;
+    }
+    .api-panel-group.collapsed .api-panel-chev { transform: rotate(-90deg); }
+    .api-panel-group.collapsed .api-panel-body { display: none; }
+
+    .api-tool-list {
+      background: #fff;
+    }
+    .api-tool-head {
+      display: grid;
+      grid-template-columns: 56px 195px 1fr 126px;
+      gap: 16px;
+      align-items: center;
+      padding: 8px 18px;
+      background: var(--moss-100);
+      color: var(--moss-700);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--moss-200);
+    }
+    .api-tool-head > div:last-child { text-align: right; }
+
+    .api-tool-item {
+      border-bottom: 1px solid var(--moss-100);
+      transition: background .2s ease;
+    }
+    .api-tool-item:last-child { border-bottom: none; }
+    .api-tool-item:hover > .api-tool-row { background: var(--moss-50); }
+
+    .api-tool-row {
+      display: grid;
+      grid-template-columns: 56px 195px 1fr 126px;
+      gap: 16px;
+      align-items: center;
+      padding: 12px 18px;
+      transition: background .2s ease;
+    }
+    .api-tool-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--moss-100);
+      box-shadow: 0 2px 6px rgba(47, 68, 45, 0.14);
+      flex-shrink: 0;
+    }
+    .api-tool-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .api-tool-name {
+      font-weight: 700;
+      font-size: .96rem;
+      color: var(--moss-800);
+      line-height: 1.3;
+    }
+    .api-tool-cat {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: .7rem;
+      font-weight: 600;
+      color: var(--moss-600);
+      background: var(--moss-100);
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+    .api-tool-desc {
+      font-size: .87rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+    .api-tool-action {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .code-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--moss-300);
+      background: #fff;
+      color: var(--moss-700);
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s ease;
+      white-space: nowrap;
+    }
+    .code-toggle-btn:hover {
+      background: var(--moss-100);
+      border-color: var(--moss-500);
+    }
+    .code-toggle-btn.open {
+      background: var(--moss-700);
+      border-color: var(--moss-700);
+      color: #fff;
+    }
+    .code-toggle-btn .chev {
+      font-size: .7rem;
+      transition: transform .2s ease;
+    }
+    .code-toggle-btn.open .chev { transform: rotate(180deg); }
+
+    /* Collapsible Python Code Drawer */
+    .api-code-drawer {
+      display: none;
+      padding: 0 18px 16px;
+      background: var(--moss-50);
+      border-top: 1px dashed var(--moss-200);
+    }
+    .api-code-drawer.open {
+      display: block;
+      animation: fadeUp .22s ease;
+    }
+    .code-window {
+      margin-top: 12px;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #1b221b;
+      border: 1px solid #2f3e2f;
+      box-shadow: 0 6px 18px rgba(20, 32, 20, 0.16);
+    }
+    .code-window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: #242e24;
+      border-bottom: 1px solid #324032;
+      font-size: .76rem;
+      color: #b7c9b6;
+    }
+    .code-window-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+    }
+    .code-lang-pill {
+      background: rgba(141, 170, 138, 0.18);
+      color: #a8c9a5;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: .7rem;
+      font-weight: 600;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    .code-copy-btn {
+      border: 1px solid #415541;
+      background: #2e3b2e;
+      color: #dce8db;
+      font-size: .74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .code-copy-btn:hover {
+      background: #3d4f3d;
+      border-color: var(--moss-400);
+    }
+    .code-copy-btn.copied {
+      background: var(--moss-600);
+      border-color: var(--moss-400);
+      color: #fff;
+    }
+    .code-window pre {
+      margin: 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      max-height: 400px;
+      overflow-y: auto;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      font-size: .8rem;
+      line-height: 1.62;
+      color: #dce5dc;
+      tab-size: 4;
+    }
+    .py-kw  { color: #c792ea; font-weight: 600; }
+    .py-str { color: #c3e88d; }
+    .py-com { color: #6f866f; font-style: italic; }
+    .py-cls { color: #82aaff; }
+    .py-num { color: #f78c6c; }
+
+    @media (max-width: 768px) {
+      .api-tool-head { display: none; }
+      .api-tool-row {
+        grid-template-columns: 48px 1fr;
+        gap: 10px 14px;
+      }
+      .api-tool-desc { grid-column: 1 / -1; }
+      .api-tool-action {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
+    }
+
+    /* AI Mindmap (Branching Diagram) */
+    .ai-lead { font-size: .9rem; color: var(--text-sub); margin-bottom: 18px; }
+    .ai-mindmap-wrap {
+      --mm-line: #9bb898;
+      --mm-arm: 24px;
+      background: linear-gradient(135deg, var(--moss-50) 0%, #f8fbf8 100%);
+      border: 1px solid var(--moss-200);
+      border-radius: 14px;
+      padding: 24px 20px;
+      overflow-x: auto;
+    }
+    .mm-tree {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mm-root {
+      position: relative;
+      margin-right: var(--mm-arm);
+      background: linear-gradient(135deg, var(--moss-700), var(--moss-600));
+      color: #fff;
+      padding: 16px 18px;
+      border-radius: 13px;
+      box-shadow: 0 8px 22px rgba(47, 68, 45, 0.2);
+      text-align: center;
+      min-width: 172px;
+      flex-shrink: 0;
+    }
+    .mm-root::after {
+      content: '';
+      position: absolute;
+      right: calc(-1 * var(--mm-arm));
+      top: calc(50% - 1px);
+      width: var(--mm-arm);
+      height: 2px;
+      background: var(--mm-line);
+    }
+    .mm-root-ic { font-size: 1.5rem; margin-bottom: 4px; }
+    .mm-root-title { font-size: .95rem; font-weight: 800; line-height: 1.25; }
+    .mm-root-sub {
+      margin-top: 6px;
+      font-size: .69rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .mm-children { display: flex; flex-direction: column; }
+    .mm-row {
+      position: relative;
+      padding: 8px 0 8px var(--mm-arm);
+      display: flex;
+      align-items: center;
+    }
+    .mm-leaves > .mm-row { padding: 4px 0 4px var(--mm-arm); }
+    .mm-row::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: var(--mm-line);
+    }
+    .mm-row::after {
+      content: '';
+      position: absolute;
+      left: 0; top: calc(50% - 1px);
+      width: var(--mm-arm);
+      height: 2px;
+      background: var(--mm-line);
+    }
+    .mm-row:first-child::before { display: none; }
+    .mm-row:first-child::after {
+      top: calc(50% - 1px); bottom: 0;
+      height: auto; background: transparent;
+      border-left: 2px solid var(--mm-line);
+      border-top: 2px solid var(--mm-line);
+      border-top-left-radius: 10px;
+    }
+    .mm-row:last-child::after { display: none; }
+    .mm-row:last-child::before {
+      top: 0; bottom: calc(50% - 1px);
+      width: var(--mm-arm); height: auto; background: transparent;
+      border-left: 2px solid var(--mm-line);
+      border-bottom: 2px solid var(--mm-line);
+      border-bottom-left-radius: 10px;
+    }
+    .mm-branch-group { display: flex; align-items: center; }
+    .mm-branch-card {
+      position: relative;
+      margin-right: var(--mm-arm);
+      background: #fff;
+      border: 1.5px solid var(--moss-300);
+      border-left: 4px solid var(--moss-600);
+      border-radius: 10px;
+      padding: 9px 14px;
+      width: 224px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .83rem;
+      font-weight: 800;
+      color: var(--moss-800);
+      box-shadow: 0 2px 8px rgba(47, 68, 45, 0.06);
+    }
+    .mm-branch-card::after {
+      content: '';
+      position: absolute;
+      right: calc(-1 * var(--mm-arm));
+      top: calc(50% - 1px);
+      width: var(--mm-arm);
+      height: 2px;
+      background: var(--mm-line);
+    }
+    .mm-leaf {
+      background: #fff;
+      border: 1px solid var(--moss-200);
+      border-radius: 9px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 1px 4px rgba(47, 68, 45, 0.04);
+      transition: all .18s ease;
+    }
+    .mm-leaf[data-skill] {
+      cursor: pointer;
+    }
+    .mm-leaf:hover {
+      border-color: var(--moss-500);
+      background: var(--moss-50);
+      transform: translateX(3px);
+    }
+    .mm-leaf.gate {
+      background: var(--moss-100);
+      border-color: var(--moss-400);
+    }
+    .lf-ic { font-size: .95rem; flex-shrink: 0; }
+    .lf-title { font-size: .81rem; font-weight: 700; color: var(--moss-800); white-space: nowrap; }
+    .lf-sep { color: var(--moss-300); font-weight: 700; }
+    .lf-desc { font-size: .78rem; color: var(--text-sub); }
+    .lf-more {
+      margin-left: 8px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--moss-100);
+      color: var(--moss-800);
+      border: 1px solid var(--moss-300);
+      font-size: .71rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all .18s ease;
+    }
+    .mm-leaf:hover .lf-more {
+      background: var(--moss-700);
+      color: #fff;
+      border-color: var(--moss-700);
+    }
+
+    @media (max-width: 860px) {
+      .ai-mindmap-wrap { padding: 16px 14px; --mm-arm: 16px; }
+      .mm-tree { flex-direction: column; align-items: stretch; }
+      .mm-root { margin-right: 0; margin-bottom: 10px; }
+      .mm-root::after {
+        right: auto; left: 18px; top: 100%;
+        width: 2px; height: 12px;
+      }
+      .mm-branches { margin-left: 18px; }
+      .mm-branches > .mm-row { padding: 6px 0 10px var(--mm-arm); align-items: stretch; }
+      .mm-branches > .mm-row:not(:last-child)::before {
+        display: block; left: 0; top: 0; bottom: 0;
+        width: 2px; height: auto; background: var(--mm-line);
+        border: none; border-radius: 0;
+      }
+      .mm-branches > .mm-row:not(:last-child)::after {
+        display: block; left: 0; top: 25px; bottom: auto;
+        width: var(--mm-arm); height: 2px; background: var(--mm-line);
+        border: none; border-radius: 0;
+      }
+      .mm-branches > .mm-row:last-child::before {
+        top: 0; bottom: auto; height: 26px; width: var(--mm-arm);
+        background: transparent;
+        border-left: 2px solid var(--mm-line);
+        border-bottom: 2px solid var(--mm-line);
+        border-bottom-left-radius: 9px;
+      }
+      .mm-branch-group { flex-direction: column; align-items: stretch; width: 100%; }
+      .mm-branch-card { width: 100%; margin-right: 0; }
+      .mm-branch-card::after {
+        right: auto; left: 12px; top: 100%;
+        width: 2px; height: 8px;
+      }
+      .mm-leaves { margin-left: 16px; margin-top: 4px; }
+      .mm-leaves > .mm-row:not(:last-child)::before {
+        display: block; left: 0; top: 0; bottom: 0;
+        width: 2px; height: auto; background: var(--mm-line);
+        border: none; border-radius: 0;
+      }
+      .mm-leaves > .mm-row:not(:last-child)::after {
+        display: block; left: 0; top: calc(50% - 1px); bottom: auto;
+        width: var(--mm-arm); height: 2px; background: var(--mm-line);
+        border: none; border-radius: 0;
+      }
+      .mm-leaf { flex-wrap: wrap; row-gap: 2px; width: 100%; }
+      .lf-title { white-space: normal; }
+      .lf-sep { display: none; }
+      .lf-desc { flex-basis: 100%; padding-left: 22px; }
+    }
+
+    /* AI Section Header + GitHub Repository Bar */
+    .ai-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .ai-header-row h2 { margin-bottom: 0; }
+    .ai-gh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--moss-700);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--moss-700);
+      transition: all .18s ease;
+    }
+    .ai-gh-btn:hover {
+      background: var(--moss-800);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(47, 68, 45, 0.2);
+    }
+    .ai-gh-btn svg,
+    .ai-repo-icon svg {
+      display: block;
+      flex-shrink: 0;
+    }
+    .ai-repo-bar {
+      margin-top: 18px;
+      background: var(--moss-50);
+      border: 1px solid var(--moss-200);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .ai-repo-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .ai-repo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--moss-700);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ai-repo-info {
+      min-width: 0;
+    }
+    .ai-repo-label {
+      font-size: .84rem;
+      font-weight: 700;
+      color: var(--moss-800);
+      line-height: 1.3;
+    }
+    .ai-repo-url {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: .79rem;
+      color: var(--moss-600);
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .ai-repo-url:hover {
+      color: var(--moss-800);
+      text-decoration: underline;
+    }
+
+    /* Skill Detail Modal (Centered Popup + Darkened Backdrop) */
+    .skill-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 24, 15, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: smFade .18s ease;
+    }
+    .skill-modal-overlay.active { display: flex; }
+    @keyframes smFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes smPop {
+      from { opacity: 0; transform: translateY(10px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .skill-modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 640px;
+      max-height: 86vh;
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+      border: 1px solid var(--moss-200);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: smPop .2s ease;
+      cursor: default;
+    }
+    .skill-modal-header {
+      background: linear-gradient(135deg, var(--moss-700), var(--moss-600));
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .skill-modal-head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .skill-modal-icon {
+      font-size: 1.65rem;
+      line-height: 1;
+      background: rgba(255,255,255,0.16);
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .skill-modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0 0 5px 0;
+    }
+    .skill-modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .skill-modal-badge {
+      font-size: .71rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+    .skill-modal-slug {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(0,0,0,0.22);
+      color: #e8f5e6;
+    }
+    .skill-modal-close {
+      background: rgba(255,255,255,0.16);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background .15s ease;
+    }
+    .skill-modal-close:hover { background: rgba(255,255,255,0.3); }
+    .skill-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .sm-lang-switch {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .sm-lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: .74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all .15s ease;
+      line-height: 1.2;
+    }
+    .sm-lang-btn:hover { color: #fff; }
+    .sm-lang-btn.active {
+      background: #fff;
+      color: var(--moss-800);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+    }
+    .skill-modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      font-size: .88rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    .sm-section { margin-bottom: 16px; }
+    .sm-section:last-child { margin-bottom: 0; }
+    .sm-label {
+      font-size: .75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--moss-700);
+      margin-bottom: 6px;
+    }
+    .sm-purpose {
+      margin: 0;
+      color: var(--text-main);
+      font-size: .9rem;
+    }
+    .sm-example-card {
+      background: var(--moss-50);
+      border: 1px solid var(--moss-200);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .sm-ex-step {
+      background: #fff;
+      border: 1px solid var(--moss-200);
+      border-radius: 9px;
+      padding: 10px 13px;
+    }
+    .sm-ex-step.prompt {
+      border-left: 4px solid var(--moss-500);
+    }
+    .sm-ex-step.action {
+      border-left: 4px solid #3b7a57;
+    }
+    .sm-ex-step.result {
+      background: var(--moss-100);
+      border-color: var(--moss-300);
+      border-left: 4px solid var(--moss-700);
+    }
+    .sm-ex-tag {
+      font-size: .72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      color: var(--moss-700);
+      margin-bottom: 4px;
+    }
+    .sm-ex-text {
+      margin: 0;
+      font-size: .86rem;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+    .sm-ex-step.prompt .sm-ex-text {
+      font-style: italic;
+      color: var(--moss-800);
+    }
+    .sm-ex-step.result .sm-ex-text {
+      font-weight: 600;
+      color: var(--moss-800);
+    }
+    .skill-modal-footer {
+      padding: 12px 20px;
+      background: var(--moss-50);
+      border-top: 1px solid var(--moss-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sm-gh-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--moss-800);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--moss-300);
+      background: #fff;
+      transition: all .15s ease;
+    }
+    .sm-gh-link:hover {
+      background: var(--moss-700);
+      color: #fff;
+      border-color: var(--moss-700);
+    }
+    .sm-close-btn {
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--moss-300);
+      background: #fff;
+      color: var(--moss-800);
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .sm-close-btn:hover {
+      background: var(--moss-100);
+    }
+
+    /* ============================================================
+       8. LIGHTBOX
+       ============================================================ */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    .lightbox-overlay.active { display: flex; }
+    .lightbox-overlay img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 8px 40px rgba(0,0,0,.4);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* ============================================================
+       9. FOOTER
+       ============================================================ */
+    .footer {
+      text-align: center;
+      padding: 24px;
+      font-size: .82rem;
+      color: var(--text-sub);
+      border-top: 1px solid var(--moss-200);
+      margin-top: 40px;
+    }
+    .footer a { color: var(--accent); text-decoration: none; }
+
+    /* ============================================================
+       10. UTILITY
+       ============================================================ */
+    .mt-8  { margin-top: 8px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mb-16 { margin-bottom: 16px; }
+    .text-center { text-align: center; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     LIGHTBOX
+     ============================================================ -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <img id="lightbox-img" src="" alt="Preview" />
+</div>
+
+<!-- ============================================================
+     SKILL DETAIL MODAL
+     ============================================================ -->
+<div class="skill-modal-overlay" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="smTitle">
+  <div class="skill-modal-card">
+    <div class="skill-modal-header">
+      <div class="skill-modal-head-left">
+        <div class="skill-modal-icon" id="smIcon">🤖</div>
+        <div>
+          <h3 class="skill-modal-title" id="smTitle"></h3>
+          <div class="skill-modal-meta">
+            <span class="skill-modal-badge" id="smGroup"></span>
+            <span class="skill-modal-slug" id="smSlug"></span>
+          </div>
+        </div>
+      </div>
+      <div class="skill-modal-actions">
+        <div class="sm-lang-switch" role="group" aria-label="Language">
+          <button class="sm-lang-btn" type="button" data-sm-lang="en" onclick="setLang('en')">EN</button>
+          <button class="sm-lang-btn" type="button" data-sm-lang="vi" onclick="setLang('vi')">VI</button>
+        </div>
+        <button class="skill-modal-close" type="button" onclick="closeSkillModal()" aria-label="Close">&times;</button>
+      </div>
+    </div>
+    <div class="skill-modal-body" id="smBody"></div>
+    <div class="skill-modal-footer">
+      <a class="sm-gh-link" id="smGhLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+      <button class="sm-close-btn" type="button" id="smCloseBtn" onclick="closeSkillModal()"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     TOP BAR
+     ============================================================ -->
+<header class="top-bar">
+  <div class="logo">HỒ NGỌC TẤN <span>— BIM Portfolio</span></div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="vi" onclick="setLang('vi')">VN</button>
+  </div>
+</header>
+
+<!-- ============================================================
+     NAV TABS
+     ============================================================ -->
+<nav class="nav-tabs" id="navTabs">
+  <button class="nav-tab active" data-tab="about">
+    <span class="t-en">About Me</span>
+    <span class="t-vi hidden">Giới Thiệu</span>
+  </button>
+  <button class="nav-tab" data-tab="projects">
+    <span class="t-en">Projects</span>
+    <span class="t-vi hidden">Dự Án</span>
+  </button>
+  <button class="nav-tab" data-tab="automation">
+    <span class="t-en">Automation</span>
+    <span class="t-vi hidden">Tự Động Hóa</span>
+  </button>
+</nav>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main class="main-content">
+
+  <!-- ======================================
+       TAB 1 — ABOUT ME
+       ====================================== -->
+  <section class="tab-panel active" id="panel-about">
+
+    <h1 class="section-title">
+      <span class="t-en">About Me</span>
+      <span class="t-vi hidden">Giới Thiệu Bản Thân</span>
+    </h1>
+
+    <!-- Profile Card -->
+    <div class="card">
+      <div class="about-grid">
+        <div>
+          <div class="avatar-box" style="box-shadow: 0 6px 20px rgba(66, 95, 64, 0.2); border: 4px solid var(--moss-400);">
+            <img src="images/avatar.webp" alt="Hồ Ngọc Tấn" />
+          </div>
+          <div class="text-center mt-16">
+            <span class="badge">BIM Modeler & Drafter</span>
+            <span class="badge">AI Workflow & Automation</span>
+            <span class="badge">5 Years Exp</span>
+          </div>
+        </div>
+        <div>
+          <h2>
+            <span class="icon">👤</span>
+            <span class="t-en">Ho Ngoc Tan</span>
+            <span class="t-vi hidden">Hồ Ngọc Tấn</span>
+          </h2>
+          
+          <!-- Career Bio / Objective -->
+          <div style="background:var(--moss-50);border-left:4px solid var(--moss-400);padding:14px 18px;border-radius:0 8px 8px 0;margin-bottom:18px;font-size:.92rem;line-height:1.65;color:var(--text);">
+            <div class="t-en">
+              I am a <strong>BIM Modeler &amp; Drafter</strong> with <strong>5 years of experience</strong> specializing in <strong>Architectural &amp; Structural modeling and construction drawing production</strong>.<br/><br/>
+              I focus on model accuracy, data consistency, and the quality of project deliverables.<br/><br/>
+              Beyond my core BIM expertise, I actively research and apply <strong>Revit API and AI</strong> to develop automation tools, optimize workflows, minimize manual work, and enhance project delivery efficiency.
+            </div>
+            <div class="t-vi hidden">
+              Tôi là <strong>Kỹ sư BIM (Modeler &amp; Drafter)</strong> với <strong>5 năm kinh nghiệm</strong>, chuyên sâu về <strong>mô hình hóa 3D và triển khai hồ sơ bản vẽ Kiến trúc &amp; Kết cấu</strong>.<br/><br/>
+              Tôi chú trọng độ chính xác của mô hình, tính đồng bộ của dữ liệu và chất lượng hồ sơ bàn giao.<br/><br/>
+              Bên cạnh chuyên môn BIM, tôi chủ động nghiên cứu và ứng dụng <strong>Revit API và AI</strong> để phát triển các công cụ tự động hóa, tối ưu quy trình làm việc, giảm thiểu thao tác thủ công và nâng cao hiệu suất triển khai dự án.
+            </div>
+          </div>
+
+          <table class="info-table">
+            <tr>
+              <td>
+                <span class="t-en">Role</span>
+                <span class="t-vi hidden">Vị Trí</span>
+              </td>
+              <td>
+                <span class="t-en"><strong>BIM Modeler &amp; Drafter</strong> (Architecture &amp; Structure)</span>
+                <span class="t-vi hidden"><strong>BIM Modeler &amp; Drafter</strong> (Kiến trúc &amp; Kết cấu)</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="t-en">Date of Birth</span>
+                <span class="t-vi hidden">Ngày Sinh</span>
+              </td>
+              <td>
+                <span class="t-en">October 19, 2000</span>
+                <span class="t-vi hidden">19/10/2000</span>
+              </td>
+            </tr>
+            <tr>
+              <td>Email</td>
+              <td><a href="mailto:hongoctan191000@gmail.com" style="color:var(--accent);text-decoration:none;font-weight:600;">hongoctan191000@gmail.com</a></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="t-en">Phone</span>
+                <span class="t-vi hidden">Điện Thoại</span>
+              </td>
+              <td><a href="tel:+84938225927" style="color:var(--text);text-decoration:none;font-weight:600;">+84 938 225 927</a></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="t-en">Location</span>
+                <span class="t-vi hidden">Địa Chỉ</span>
+              </td>
+              <td>
+                <span class="t-en">Ho Chi Minh City, Vietnam</span>
+                <span class="t-vi hidden">TP. Hồ Chí Minh, Việt Nam</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="t-en">Education</span>
+                <span class="t-vi hidden">Học Vấn</span>
+              </td>
+              <td>
+                <div class="t-en">
+                  <strong>Ho Chi Minh City University of Technology and Education</strong> (HCMUTE)<br/>
+                  <span style="color:var(--text-sub);font-size:.85rem;">B.Eng. in Construction Engineering | 2018 – 2022</span>
+                </div>
+                <div class="t-vi hidden">
+                  <strong>Đại học Sư phạm Kỹ thuật TP.HCM</strong> (HCMUTE)<br/>
+                  <span style="color:var(--text-sub);font-size:.85rem;">Kỹ sư Công nghệ Kỹ thuật Công trình Xây dựng | 2018 – 2022</span>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Work Experience -->
+    <div class="card">
+      <h2>
+        <span class="icon">💼</span>
+        <span class="t-en">Work Experience</span>
+        <span class="t-vi hidden">Kinh Nghiệm Làm Việc</span>
+      </h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2025 — 2027</div>
+          <div class="timeline-title">TOYO Construction — BIM Modeler / Drafter</div>
+          <ul class="timeline-list t-en">
+            <li>Develop high-precision Architectural &amp; Structural BIM models and detailed construction/shop drawings for building projects.</li>
+            <li>Perform drawing QA/QC, sheet standardization, and model checks to ensure accuracy and constructability.</li>
+          </ul>
+          <ul class="timeline-list t-vi hidden">
+            <li>Phát triển mô hình BIM Kiến trúc &amp; Kết cấu độ chính xác cao và triển khai hồ sơ bản vẽ thi công / Shop drawing chi tiết.</li>
+            <li>Kiểm soát chất lượng (QA/QC), chuẩn hóa hệ thống bản vẽ và rà soát mô hình nhằm đảm bảo độ chính xác và tính khả thi thi công.</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2024 — 2026</div>
+          <div class="timeline-title">
+            <span class="t-en">Freelancer — BIM Modeler &amp; Automation Specialist</span>
+            <span class="t-vi hidden">Freelancer — Kỹ Sư BIM &amp; Tự Động Hóa</span>
+          </div>
+          <ul class="timeline-list t-en">
+            <li>Deliver Architectural &amp; Structural Revit models, construction drawings, and rebar detailing for diverse projects.</li>
+            <li>Create custom parametric Architectural &amp; Structural Revit families tailored to project requirements.</li>
+            <li>Build custom <strong>Revit API</strong> tools and AI workflows to automate repetitive modeling and drafting tasks.</li>
+          </ul>
+          <ul class="timeline-list t-vi hidden">
+            <li>Triển khai độc lập các dự án mô hình Kiến trúc &amp; Kết cấu, bản vẽ kỹ thuật và chi tiết hóa cốt thép.</li>
+            <li>Tạo và chuẩn hóa các Family Revit Kiến trúc &amp; Kết cấu tham biến theo yêu cầu từng dự án.</li>
+            <li>Phát triển bộ công cụ <strong>Revit API</strong> và quy trình ứng dụng AI giúp tự động hóa các tác vụ lặp lại trong dựng hình và triển khai bản vẽ.</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2022 — 2025</div>
+          <div class="timeline-title">ARMO Vietnam — BIM Modeler / Drafter</div>
+          <ul class="timeline-list t-en">
+            <li>Developed Architectural &amp; Structural BIM models from Concept to As-Built stage (LOD 300–400).</li>
+            <li>Executed Scan-to-BIM (Point Cloud to 3D) modeling for existing-condition documentation and renovation projects.</li>
+            <li>Standardized drawing templates and collaborated across disciplines on Autodesk BIM 360 / ACC.</li>
+          </ul>
+          <ul class="timeline-list t-vi hidden">
+            <li>Phát triển mô hình BIM Kiến trúc &amp; Kết cấu từ giai đoạn ý tưởng đến hoàn công (LOD 300–400).</li>
+            <li>Dựng mô hình 3D từ dữ liệu quét Point Cloud (Scan-to-BIM) phục vụ hồ sơ hiện trạng và cải tạo công trình.</li>
+            <li>Chuẩn hóa hệ thống bản vẽ mẫu và phối hợp đa bộ môn trên nền tảng Autodesk BIM 360 / ACC.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Competencies & Skills -->
+    <div class="card">
+      <h2>
+        <span class="icon">🛠️</span>
+        <span class="t-en">Core Competencies &amp; Skills</span>
+        <span class="t-vi hidden">Năng Lực Cốt Lõi &amp; Kỹ Năng</span>
+      </h2>
+
+      <!-- Core Highlights -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:24px;">
+        <div style="background:var(--moss-50);border-radius:10px;padding:16px;border:1px solid var(--moss-200);">
+          <div style="font-weight:700;color:var(--moss-700);margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+            <span>🏗️</span>
+            <span class="t-en">AR &amp; ST BIM Modeling</span>
+            <span class="t-vi hidden">Mô Hình BIM Kiến Trúc &amp; Kết Cấu</span>
+          </div>
+          <div style="font-size:.85rem;color:var(--text-sub);">
+            <span class="t-en">LOD 300–400 Revit modeling (Architecture &amp; Structure), rebar detailing, parametric families, and Scan-to-BIM (Point Cloud to 3D).</span>
+            <span class="t-vi hidden">Mô hình hóa Revit LOD 300–400 (Kiến trúc &amp; Kết cấu), chi tiết cốt thép, tạo Family tham biến và dựng 3D từ Point Cloud (Scan-to-BIM).</span>
+          </div>
+        </div>
+
+        <div style="background:var(--moss-50);border-radius:10px;padding:16px;border:1px solid var(--moss-200);">
+          <div style="font-weight:700;color:var(--moss-700);margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+            <span>📐</span>
+            <span class="t-en">Construction &amp; Shop Drawings</span>
+            <span class="t-vi hidden">Triển Khai Bản Vẽ Kỹ Thuật</span>
+          </div>
+          <div style="font-size:.85rem;color:var(--text-sub);">
+            <span class="t-en">Accurate plans, sections, elevations, and construction details with strict drawing standardization and model QA/QC.</span>
+            <span class="t-vi hidden">Triển khai hồ sơ mặt bằng, mặt cắt, mặt đứng và chi tiết kỹ thuật rõ ràng, chuẩn hóa hồ sơ và kiểm soát chất lượng (QA/QC).</span>
+          </div>
+        </div>
+
+        <div style="background:var(--moss-50);border-radius:10px;padding:16px;border:1px solid var(--moss-200);">
+          <div style="font-weight:700;color:var(--moss-700);margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+            <span>⚡</span>
+            <span class="t-en">AI &amp; BIM Workflow Optimization</span>
+            <span class="t-vi hidden">Tối Ưu Workflow Bằng AI &amp; Automation</span>
+          </div>
+          <div style="font-size:.85rem;color:var(--text-sub);">
+            <span class="t-en">Custom Revit API tools, Dynamo scripts, and AI workflows (Revit MCP &amp; AutoCAD MCP) to automate drafting and accelerate delivery.</span>
+            <span class="t-vi hidden">Phát triển công cụ Revit API, script Dynamo và quy trình AI (Revit MCP &amp; AutoCAD MCP) để tự động hóa ra bản vẽ và tăng tốc dự án.</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>
+        <span class="t-en">Software &amp; Tools</span>
+        <span class="t-vi hidden">Phần Mềm &amp; Công Cụ</span>
+      </h3>
+      <div class="skill-row">
+        <div class="skill-label">Autodesk Revit (AR &amp; ST)</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">AI Workflow</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">Revit API / Dynamo</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">AutoCAD</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">Autodesk BIM 360 / ACC</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+
+      <h3 class="mt-24">
+        <span class="t-en">Languages</span>
+        <span class="t-vi hidden">Ngoại Ngữ</span>
+      </h3>
+      <div class="skill-row">
+        <div class="skill-label">
+          <span class="t-en">English (B1)</span>
+          <span class="t-vi hidden">Tiếng Anh (B1)</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">
+          <span class="t-en">Japanese (JLPT N3)</span>
+          <span class="t-vi hidden">Tiếng Nhật (JLPT N3)</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ======================================
+       TAB 2 — PROJECTS
+       ====================================== -->
+  <section class="tab-panel" id="panel-projects">
+
+    <h1 class="section-title">
+      <span class="t-en">Projects</span>
+      <span class="t-vi hidden">Các Dự Án Đã Tham Gia</span>
+    </h1>
+
+    <!-- PROJECT 1 — Stadium -->
+    <div class="project-card">
+      <div class="project-header" onclick="toggleProject(this)">
+        <h3>
+          <span class="t-en">Project 1 — Stadium (Architecture)</span>
+          <span class="t-vi hidden">Dự Án 1 — Sân Vận Động (Kiến Trúc)</span>
+        </h3>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="project-body">
+        <span class="project-tag">Architecture</span>
+        <p class="mb-16" style="font-size:.9rem;color:var(--text-sub)">
+          <span class="t-en">Complete architectural Revit model of a stadium project including 3D views, plans, sections, elevations and details.</span>
+          <span class="t-vi hidden">Mô hình Revit kiến trúc hoàn chỉnh cho dự án sân vận động bao gồm 3D, mặt bằng, mặt cắt, mặt đứng và chi tiết.</span>
+        </p>
+
+        <h3>
+          <span class="t-en">3D Exterior & Interior Perspectives</span>
+          <span class="t-vi hidden">Phối Cảnh 3D Ngoại Thất & Nội Thất</span>
+        </h3>
+        <div class="img-grid g4">
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/stadium/3D-01.webp" alt="3D Exterior" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">3D Exterior</span>
+              <span class="t-vi hidden">3D Ngoại Thất</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/stadium/3D-AR-4.webp" alt="3D Interior" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">3D Interior</span>
+              <span class="t-vi hidden">3D Nội Thất</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/stadium/3D-02.webp" alt="3D 1FL" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">3D 1FL</span>
+              <span class="t-vi hidden">3D Tầng 1</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/stadium/3D-03.webp" alt="3D 2FL" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">3D 2FL</span>
+              <span class="t-vi hidden">3D Tầng 2</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="mt-24">
+          <span class="t-en">Architectural Drawings (Plans, Elevations, Sections & Details)</span>
+          <span class="t-vi hidden">Hồ Sơ Bản Vẽ Kiến Trúc (Mặt Bằng, Mặt Đứng, Mặt Cắt & Chi Tiết)</span>
+        </h3>
+        <div class="img-grid g4">
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/stadium/A-101_Ground_Floor_Plan.webp" alt="Floor Plan" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Floor Plan</span>
+              <span class="t-vi hidden">Mặt Bằng</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/stadium/A-202_Elevations.webp" alt="Elevation" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Elevation</span>
+              <span class="t-vi hidden">Mặt Đứng</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/stadium/A-301_Building_Sections.webp" alt="Section" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Section</span>
+              <span class="t-vi hidden">Mặt Cắt</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/stadium/A-511_Grandstand_Details.webp" alt="Details" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Details</span>
+              <span class="t-vi hidden">Chi Tiết</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 — University Campus -->
+    <div class="project-card">
+      <div class="project-header" onclick="toggleProject(this)">
+        <h3>
+          <span class="t-en">Project 2 — University Campus (Architecture)</span>
+          <span class="t-vi hidden">Dự Án 2 — Khuôn Viên Trường Đại Học (Kiến Trúc)</span>
+        </h3>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="project-body">
+        <span class="project-tag">Architecture</span>
+        <p class="mb-16" style="font-size:.9rem;color:var(--text-sub)">
+          <span class="t-en">Complete architectural Revit model of a multi-story university campus featuring 3D perspectives, floor plans, elevations, and sections.</span>
+          <span class="t-vi hidden">Mô hình Revit kiến trúc hoàn chỉnh cho khuôn viên trường đại học nhiều tầng bao gồm phối cảnh 3D, mặt bằng, mặt đứng và mặt cắt.</span>
+        </p>
+
+        <h3>
+          <span class="t-en">3D Perspectives</span>
+          <span class="t-vi hidden">Phối Cảnh 3D</span>
+        </h3>
+        <div class="img-grid g4">
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/university/3D_01.webp" alt="3D Exterior" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">3D Exterior</span>
+              <span class="t-vi hidden">3D Ngoại Thất</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/university/3D_02.webp" alt="3D Section" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">3D Section</span>
+              <span class="t-vi hidden">3D Mặt Cắt</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/university/3D_03.webp" alt="3D 1FL" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">3D 1FL</span>
+              <span class="t-vi hidden">3D Tầng 1</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/university/3D_04.webp" alt="3D 5FL" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">3D 5FL</span>
+              <span class="t-vi hidden">3D Tầng 5</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="mt-24">
+          <span class="t-en">Architectural Drawings (Plans, Elevation &amp; Section)</span>
+          <span class="t-vi hidden">Hồ Sơ Bản Vẽ Kiến Trúc (Mặt Bằng, Mặt Đứng &amp; Mặt Cắt)</span>
+        </h3>
+        <div class="img-grid g4">
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/university/A-203_1F_Floor_Plan.webp" alt="1F Floor Plan" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">1F Floor Plan</span>
+              <span class="t-vi hidden">Mặt Bằng Tầng 1</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/university/A-207_5F_Floor_Plan.webp" alt="5F Floor Plan" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">5F Floor Plan</span>
+              <span class="t-vi hidden">Mặt Bằng Tầng 5</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/university/A-211_South_Elevation.webp" alt="South Elevation" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">South Elevation</span>
+              <span class="t-vi hidden">Mặt Đứng Nam</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/university/A-219_Section_X.webp" alt="Section X" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Section X</span>
+              <span class="t-vi hidden">Mặt Cắt X</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 — Steel Structure -->
+    <div class="project-card">
+      <div class="project-header" onclick="toggleProject(this)">
+        <h3>
+          <span class="t-en">Project 3 — Steel Structure</span>
+          <span class="t-vi hidden">Dự Án 3 — Kết Cấu Thép</span>
+        </h3>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="project-body">
+        <span class="project-tag">Structure</span>
+        <p class="mb-16" style="font-size:.9rem;color:var(--text-sub)">
+          <span class="t-en">Structural Revit model featuring a steel frame and seismic-resistant base isolation system, including foundation piles, plans, sections, and stair details.</span>
+          <span class="t-vi hidden">Mô hình Revit kết cấu khung thép và hệ kết cấu chống động đất, bao gồm cọc móng, mặt bằng, mặt cắt và chi tiết cầu thang.</span>
+        </p>
+
+        <h3>
+          <span class="t-en">3D Perspectives</span>
+          <span class="t-vi hidden">Phối Cảnh 3D</span>
+        </h3>
+        <div class="img-grid g2">
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/other/Project_3D_03.webp" alt="3D Steel Structure" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">3D Steel Structure</span>
+              <span class="t-vi hidden">3D Kết Cấu Thép</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/other/Seismic_Resistant_Structure.webp" alt="Seismic-Resistant Structure" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Seismic-Resistant Structure</span>
+              <span class="t-vi hidden">Kết Cấu Chống Động Đất</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="mt-24">
+          <span class="t-en">Structural Drawings</span>
+          <span class="t-vi hidden">Hồ Sơ Bản Vẽ Kết Cấu</span>
+        </h3>
+        <div class="img-grid g4">
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/other/Steel_Foundation_Plan_Overall.webp" alt="Foundation Plan - Overall" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Foundation Plan — Overall</span>
+              <span class="t-vi hidden">Mặt Bằng Móng — Tổng Thể</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/other/Steel_S101_Foundation_Plan_Zone1.webp" alt="S-101 Foundation Plan Zone 1" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">S-101 Foundation Plan — Zone 1</span>
+              <span class="t-vi hidden">S-101 Mặt Bằng Móng — Khu 1</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/other/Steel_1F_Floor_Framing_Plan.webp" alt="1F Floor Framing Plan" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">1F Floor Framing Plan</span>
+              <span class="t-vi hidden">Mặt Bằng Kết Cấu Sàn Tầng 1</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/other/Steel_S113_1F_Section_C.webp" alt="S-113 1F Section C" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">S-113 1F Section C</span>
+              <span class="t-vi hidden">S-113 Mặt Cắt C Tầng 1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 4 — Reinforced Concrete Structure -->
+    <div class="project-card">
+      <div class="project-header" onclick="toggleProject(this)">
+        <h3>
+          <span class="t-en">Project 4 — Reinforced Concrete Structure</span>
+          <span class="t-vi hidden">Dự Án 4 — Kết Cấu Bê Tông Cốt Thép</span>
+        </h3>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="project-body">
+        <span class="project-tag">Structure</span>
+        <p class="mb-16" style="font-size:.9rem;color:var(--text-sub)">
+          <span class="t-en">Structural Revit model and rebar detailing drawings for a high-rise building, including bored piles, pile caps, frame rebar and beam-column joints.</span>
+          <span class="t-vi hidden">Mô hình Revit kết cấu và bản vẽ chi tiết cốt thép tòa nhà cao tầng, bao gồm cọc khoan nhồi, đài móng, khung dầm cột và nút khung.</span>
+        </p>
+
+        <div class="img-grid g5">
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/building/building_rebar_01.webp" alt="3D Structure" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">3D Structure</span>
+              <span class="t-vi hidden">3D Kết Cấu</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/building/building_rebar_02.webp" alt="Frame Rebar" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Frame Rebar</span>
+              <span class="t-vi hidden">Thép Khung</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/building/building_rebar_03.webp" alt="Joint Detail" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Joint Detail</span>
+              <span class="t-vi hidden">Chi Tiết Nút Khung</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/building/building_rebar_04.webp" alt="Pile Cap Detail" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Pile Cap Detail</span>
+              <span class="t-vi hidden">Chi Tiết Đài Móng</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/building/building_rebar_05.webp" alt="Bored Pile Detail" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Bored Pile Detail</span>
+              <span class="t-vi hidden">Chi Tiết Cọc Khoan Nhồi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OTHER PROJECTS — 6 extra 3D views -->
+    <div class="project-card">
+      <div class="project-header" onclick="toggleProject(this)">
+        <h3>
+          <span class="t-en">Other Projects — 3D Showcase</span>
+          <span class="t-vi hidden">Các Dự Án Khác — 3D Showcase</span>
+        </h3>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="project-body">
+        <span class="project-tag">Mixed</span>
+        <p class="mb-16" style="font-size:.9rem;color:var(--text-sub)">
+          <span class="t-en">Additional 3D architectural & structural modeling projects — Commercial shopping malls, industrial factories, commercial &amp; hotel complexes, multi-block residential complexes, classic buildings, and building complexes.</span>
+          <span class="t-vi hidden">Các dự án mô hình hóa 3D kiến trúc & kết cấu khác — Trung tâm thương mại phức hợp, nhà xưởng công nghiệp, tổ hợp thương mại &amp; khách sạn, khu nhà ở nhiều block, tòa nhà cổ điển và tổ hợp tòa nhà.</span>
+        </p>
+
+        <div class="img-grid g-other">
+          <!-- Real Project 1: Shopping Mall -->
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/other/Commercial_Complex_3D_Perspective_02.webp" alt="Shopping Mall — 3D Perspective" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Shopping Mall</span>
+              <span class="t-vi hidden">TTTM Shopping Mall</span>
+            </div>
+          </div>
+
+          <!-- Real Project 2: Factory -->
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/other/Industrial_Logistics_3D_Perspective_01.webp" alt="Industrial Factory — 3D Perspective" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Industrial Factory</span>
+              <span class="t-vi hidden">Nhà Xưởng Công Nghiệp</span>
+            </div>
+          </div>
+
+          <!-- Real Project 3: Commercial & Hotel Complex -->
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/other/Commercial_Hotel_Complex_3D_Perspective_01.webp" alt="Commercial &amp; Hotel Complex — 3D Perspective" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Commercial &amp; Hotel Complex</span>
+              <span class="t-vi hidden">Tổ Hợp Thương Mại &amp; Khách Sạn</span>
+            </div>
+          </div>
+
+          <!-- Real Project 4: Multi-Block Residential -->
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/other/Multi_Block_Residential_3D_Perspective_01.webp" alt="Multi-Block Residential — 3D Perspective" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Multi-Block Residential</span>
+              <span class="t-vi hidden">Khu Nhà Ở Nhiều Block</span>
+            </div>
+          </div>
+
+          <!-- Real Project 6: Classic Building -->
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/other/Building_3D_Perspective_01.webp" alt="Classic Building — 3D Perspective" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Classic Building</span>
+              <span class="t-vi hidden">Tòa Nhà Cổ Điển</span>
+            </div>
+          </div>
+
+          <!-- Real Project 7: Building Complex -->
+          <div class="gallery-item">
+            <div class="gallery-thumb">
+              <img src="images/other/Building_9_Floor_3D_Perspective_01.webp" alt="Building Complex — 3D Perspective" loading="lazy" />
+              <span class="zoom-badge">🔍 Zoom</span>
+            </div>
+            <div class="gallery-caption">
+              <span class="t-en">Building Complex</span>
+              <span class="t-vi hidden">Tổ Hợp Tòa Nhà</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ======================================
+       TAB 3 — AUTOMATION
+       ====================================== -->
+  <section class="tab-panel" id="panel-automation">
+
+    <h1 class="section-title">
+      <span class="t-en">Automation</span>
+      <span class="t-vi hidden">Tự Động Hóa</span>
+    </h1>
+
+    <!-- Sub-tabs for Revit API / AI -->
+    <div class="auto-sub-tabs" id="autoSubTabs">
+      <button class="auto-sub-tab active" data-auto="revitapi">Revit API</button>
+      <button class="auto-sub-tab" data-auto="ai">AI — Revit MCP</button>
+    </div>
+
+    <!-- REVIT API -->
+    <div class="auto-panel active" id="auto-revitapi">
+      <div class="card">
+        <h2>
+          <span class="icon">💻</span>
+          <span class="t-en">Revit API Tools</span>
+          <span class="t-vi hidden">Bộ Công Cụ Revit API</span>
+        </h2>
+        <p style="font-size:.9rem;color:var(--text-sub);margin-bottom:18px">
+          <span class="t-en">Custom Revit API toolkit (18 tools across 4 panels) built with Python to streamline 2D drafting, QA/QC checking, 3D modeling, and geometry modification. Click <strong>Code</strong> on any tool to inspect its Python script.</span>
+          <span class="t-vi hidden">Bộ công cụ Revit API (18 tool chia theo 4 panel) tự phát triển bằng Python giúp tăng tốc triển khai 2D, kiểm tra QA/QC, dựng hình 3D và xử lý giao cắt cấu kiện. Nhấp vào nút <strong>Code</strong> ở từng tool để xem mã nguồn Python.</span>
+        </p>
+
+        <!-- Panel Filter Pills (rendered dynamically) -->
+        <div class="api-panel-filters" id="apiPanelFilters"></div>
+
+        <!-- Grouped Panels Container (rendered dynamically) -->
+        <div id="apiPanelsContainer"></div>
+      </div>
+    </div>
+
+    <!-- AI — REVIT MCP -->
+    <div class="auto-panel" id="auto-ai">
+      <div class="card">
+        <div class="ai-header-row">
+          <h2>
+            <span class="icon">🤖</span>
+            <span class="t-en">AI BIM Workflow — Revit &amp; CAD MCP</span>
+            <span class="t-vi hidden">Quy Trình AI BIM — Revit &amp; CAD MCP</span>
+          </h2>
+        </div>
+        <p class="ai-lead">
+          <span class="t-en">Modular AI skills connected to Revit &amp; AutoCAD — covering CAD-to-Revit modeling, batch CAD/PDF export, Revit Add-in development, QA auditing, and team model safety.</span>
+          <span class="t-vi hidden">Hệ thống kỹ năng AI kết nối Revit &amp; AutoCAD — hỗ trợ dựng mô hình từ CAD, xuất CAD/PDF hàng loạt, phát triển tool Revit API, kiểm tra chất lượng và bảo vệ file nhóm.</span>
+        </p>
+
+        <!-- Branching Mindmap Diagram -->
+        <div class="ai-mindmap-wrap">
+          <div class="mm-tree">
+            <!-- Root -->
+            <div class="mm-root">
+              <div class="mm-root-ic">🤖</div>
+              <div class="mm-root-title">
+                <span class="t-en">AI Agent</span>
+                <span class="t-vi hidden">AI Agent</span>
+              </div>
+              <div class="mm-root-sub">MCP · Modular Skills</div>
+            </div>
+
+            <!-- 4 Main Branches -->
+            <div class="mm-children mm-branches">
+
+              <!-- Branch 1: Thinking & Critique -->
+              <div class="mm-row">
+                <div class="mm-branch-group">
+                  <div class="mm-branch-card">
+                    <span>🧠</span>
+                    <span class="t-en">1. Think &amp; Plan First</span>
+                    <span class="t-vi hidden">1. Tư Duy &amp; Phản Biện</span>
+                  </div>
+                  <div class="mm-children mm-leaves">
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-bim-brainstorming">
+                        <span class="lf-ic">💡</span>
+                        <span class="lf-title"><span class="t-en">Brainstorm</span><span class="t-vi hidden">Lập Phương Án</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Scope classification and solution alignment prior to execution</span><span class="t-vi hidden">Phân loại phạm vi và thống nhất giải pháp trước khi triển khai</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-bim-grill-me">
+                        <span class="lf-ic">🔎</span>
+                        <span class="lf-title"><span class="t-en">Critique (Grill-Me)</span><span class="t-vi hidden">Phản Biện Sâu</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Review assumptions, edge cases, and technical risks</span><span class="t-vi hidden">Rà soát giả định, trường hợp đặc biệt và rủi ro kỹ thuật</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Branch 2: Core BIM & CAD Automation -->
+              <div class="mm-row">
+                <div class="mm-branch-group">
+                  <div class="mm-branch-card">
+                    <span>⚙️</span>
+                    <span class="t-en">2. CAD ↔ Revit &amp; Tools</span>
+                    <span class="t-vi hidden">2. CAD ↔ Revit &amp; Công Cụ</span>
+                  </div>
+                  <div class="mm-children mm-leaves">
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-cad-layer-profiler">
+                        <span class="lf-ic">🗂️</span>
+                        <span class="lf-title"><span class="t-en">CAD Layer Profiler</span><span class="t-vi hidden">Phân Loại Layer CAD</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Analyze and map CAD layers to Revit element categories</span><span class="t-vi hidden">Khảo sát và ánh xạ Layer CAD sang nhóm cấu kiện Revit</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-cad-link-manager">
+                        <span class="lf-ic">📍</span>
+                        <span class="lf-title"><span class="t-en">CAD Link &amp; Align</span><span class="t-vi hidden">Link / Import CAD Chuẩn Vị Trí</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Place CAD in target view, align coordinates, pin, and set Workset</span><span class="t-vi hidden">Chèn CAD đúng view, chuẩn tọa độ, ghim Pin và gán Workset</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-cad-to-revit-modeler">
+                        <span class="lf-ic">🏗️</span>
+                        <span class="lf-title"><span class="t-en">CAD-to-Revit Modeler</span><span class="t-vi hidden">Dựng Hình Revit Từ Layer</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Model Revit elements from CAD</span><span class="t-vi hidden">Dựng cấu kiện Revit từ CAD</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-revit-to-cad-exporter">
+                        <span class="lf-ic">📐</span>
+                        <span class="lf-title"><span class="t-en">Batch CAD Exporter</span><span class="t-vi hidden">Xuất CAD Hàng Loạt</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Batch-export multiple sheets to DWG</span><span class="t-vi hidden">Xuất đồng loạt nhiều bản vẽ sang DWG</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-bim-addin-master">
+                        <span class="lf-ic">🧩</span>
+                        <span class="lf-title"><span class="t-en">Build &amp; Upgrade Tools</span><span class="t-vi hidden">Làm &amp; Nâng Cấp Tool</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Build and upgrade multi-version Revit tools</span><span class="t-vi hidden">Phát triển, nâng cấp tool Revit đa phiên bản</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-fast-pdf-packaging">
+                        <span class="lf-ic">📄</span>
+                        <span class="lf-title"><span class="t-en">Fast PDF Packaging</span><span class="t-vi hidden">Xuất &amp; Tráo Trang PDF</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Export, rename, merge, and selectively replace revised PDF sheets</span><span class="t-vi hidden">Xuất, chuẩn hóa tên, gộp bộ và thay thế nhanh trang bản vẽ sửa đổi</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Branch 3: Revit MCP Operations -->
+              <div class="mm-row">
+                <div class="mm-branch-group">
+                  <div class="mm-branch-card">
+                    <span>⚡</span>
+                    <span class="t-en">3. Revit MCP Operations</span>
+                    <span class="t-vi hidden">3. Vận Hành Revit MCP</span>
+                  </div>
+                  <div class="mm-children mm-leaves">
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-revit-mcp-modeling">
+                        <span class="lf-ic">🧱</span>
+                        <span class="lf-title"><span class="t-en">Native Modeling via MCP</span><span class="t-vi hidden">Dựng Hình Revit API</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Research workflows and build native Revit elements via API</span><span class="t-vi hidden">Nghiên cứu phương án và dựng cấu kiện chuẩn Revit API</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-revit-rebar-automation">
+                        <span class="lf-ic">🔩</span>
+                        <span class="lf-title"><span class="t-en">Rebar Automation</span><span class="t-vi hidden">Dựng &amp; Kiểm Soát Rebar</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Model rebar by host, cover, and 3D/2D visibility states</span><span class="t-vi hidden">Dựng cốt thép theo Host, lớp bảo vệ và hiển thị 3D/2D</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-revit-data-schedule">
+                        <span class="lf-ic">📋</span>
+                        <span class="lf-title"><span class="t-en">Parameters &amp; Schedules</span><span class="t-vi hidden">Parameter &amp; Thống Kê QTO</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Audit, bulk-update parameters, and validate QTO schedules</span><span class="t-vi hidden">Kiểm soát, gán hàng loạt Parameter và đối chiếu Schedule</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-revit-view-visibility">
+                        <span class="lf-ic">👁️</span>
+                        <span class="lf-title"><span class="t-en">View &amp; Visibility Control</span><span class="t-vi hidden">Kiểm Soát Hiển Thị View</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Manage templates, filters, and diagnose hidden elements</span><span class="t-vi hidden">Quản lý Template, Filter và chẩn đoán cấu kiện bị ẩn</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-revit-sheet-annotation">
+                        <span class="lf-ic">🏷️</span>
+                        <span class="lf-title"><span class="t-en">Sheets, Tags &amp; Dims</span><span class="t-vi hidden">Dàn Trang 2D, Tag &amp; Dim</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Place views on sheets, auto-tag, and create clean dim chains</span><span class="t-vi hidden">Đặt View lên Sheet, rải Tag và chuỗi Dim không chồng chữ</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-revit-family-editor">
+                        <span class="lf-ic">🧰</span>
+                        <span class="lf-title"><span class="t-en">Family &amp; Type Editor</span><span class="t-vi hidden">Chỉnh Sửa Family &amp; Type</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Add parameters, formulas, and standard types in families</span><span class="t-vi hidden">Bổ sung Parameter, công thức và tạo Type trong Family</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Branch 4: QA/QC & Drawing Intelligence -->
+              <div class="mm-row">
+                <div class="mm-branch-group">
+                  <div class="mm-branch-card">
+                    <span>🔍</span>
+                    <span class="t-en">4. QA/QC &amp; Drawings</span>
+                    <span class="t-vi hidden">4. Kiểm Soát &amp; Đọc Bản Vẽ</span>
+                  </div>
+                  <div class="mm-children mm-leaves">
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-bim-standards-auditor">
+                        <span class="lf-ic">✅</span>
+                        <span class="lf-title"><span class="t-en">BIM Standards Audit</span><span class="t-vi hidden">Kiểm Toán Chuẩn BIM</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Audit BIM compliance against BEP</span><span class="t-vi hidden">Kiểm tra tuân thủ tiêu chuẩn BIM theo BEP</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-visual-drawing-inspector">
+                        <span class="lf-ic">🖼️</span>
+                        <span class="lf-title"><span class="t-en">Technical Drawing Analysis</span><span class="t-vi hidden">Phân Tích Bản Vẽ Kỹ Thuật</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Extract location, material, dimensions, and technical specs</span><span class="t-vi hidden">Trích xuất vị trí, vật liệu, kích thước và các yếu tố kỹ thuật</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Branch 5: Communication & Team Safety -->
+              <div class="mm-row">
+                <div class="mm-branch-group">
+                  <div class="mm-branch-card">
+                    <span>🛡️</span>
+                    <span class="t-en">5. Comms &amp; Team Safety</span>
+                    <span class="t-vi hidden">5. Giao Tiếp &amp; An Toàn</span>
+                  </div>
+                  <div class="mm-children mm-leaves">
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-technical-rfi-communicator">
+                        <span class="lf-ic">📊</span>
+                        <span class="lf-title"><span class="t-en">RFI Slides &amp; Draft Mail</span><span class="t-vi hidden">Slide RFI &amp; Mail Nháp</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Draft technical emails &amp; visual RFI slides</span><span class="t-vi hidden">Soạn mail nháp &amp; Slide RFI</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-daily-schedule-assistant">
+                        <span class="lf-ic">📅</span>
+                        <span class="lf-title"><span class="t-en">Daily Plan &amp; Gantt</span><span class="t-vi hidden">Kế Hoạch &amp; Tiến Độ</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Work planning</span><span class="t-vi hidden">Lập kế hoạch</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                    <div class="mm-row">
+                      <div class="mm-leaf" data-skill="tk-central-model-guard">
+                        <span class="lf-ic">🔒</span>
+                        <span class="lf-title"><span class="t-en">Central Model Guard</span><span class="t-vi hidden">Bảo Vệ File Tổng</span></span>
+                        <span class="lf-sep">·</span>
+                        <span class="lf-desc"><span class="t-en">Worksharing ownership check, single-step rollback, manual Sync only</span><span class="t-vi hidden">Kiểm soát quyền sở hữu Workset, hoàn tác 1 bước, chỉ đồng bộ thủ công</span></span>
+                        <span class="lf-more"><span class="t-en">Details</span><span class="t-vi hidden">Chi tiết</span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- GitHub Repository Link Bar -->
+        <div class="ai-repo-bar">
+          <div class="ai-repo-left">
+            <div class="ai-repo-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.07 11.07 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            </div>
+            <div class="ai-repo-info">
+              <div class="ai-repo-label">
+                <span class="t-en">GitHub Repository — Full Source &amp; BIM AI Skills</span>
+                <span class="t-vi hidden">Kho Mã Nguồn GitHub — Toàn Bộ BIM AI Skills</span>
+              </div>
+              <a class="ai-repo-url" href="https://github.com/hongoctan1910/tk-bim-agent-skills" target="_blank" rel="noopener noreferrer">https://github.com/hongoctan1910/tk-bim-agent-skills</a>
+            </div>
+          </div>
+          <a class="ai-gh-btn" href="https://github.com/hongoctan1910/tk-bim-agent-skills" target="_blank" rel="noopener noreferrer">
+            <span class="t-en">View on GitHub ↗</span>
+            <span class="t-vi hidden">Xem trên GitHub ↗</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <p>
+    <span class="t-en">© 2026 Ho Ngoc Tan — BIM Modeler & Drafter Portfolio.</span>
+    <span class="t-vi hidden">© 2026 Hồ Ngọc Tấn — Portfolio BIM Modeler & Drafter.</span>
+  </p>
+  <p class="mt-8">
+    <a href="mailto:hongoctan191000@gmail.com">hongoctan191000@gmail.com</a> ·
+    <a href="tel:+84938225927">+84 938 225 927</a> ·
+    <span style="color:var(--text-sub);">TP. Hồ Chí Minh, Việt Nam</span>
+  </p>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+  // ==== LANGUAGE TOGGLE ====
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    document.querySelectorAll('.sm-lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.smLang === lang);
+    });
+    document.querySelectorAll('.t-en').forEach(el => {
+      el.classList.toggle('hidden', lang !== 'en');
+    });
+    document.querySelectorAll('.t-vi').forEach(el => {
+      el.classList.toggle('hidden', lang !== 'vi');
+    });
+    if (typeof activeSkillId !== 'undefined' && activeSkillId) {
+      renderSkillModal(activeSkillId);
+    }
+  }
+
+  // ==== MAIN TABS ====
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      // Update active tab
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      // Show panel
+      const panelId = 'panel-' + tab.dataset.tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+    });
+  });
+
+  // ==== AUTOMATION SUB-TABS ====
+  document.querySelectorAll('.auto-sub-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.auto-sub-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const panelId = 'auto-' + tab.dataset.auto;
+      document.querySelectorAll('.auto-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+    });
+  });
+
+  // ==== PROJECT ACCORDION ====
+  function toggleProject(header) {
+    const body = header.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+
+    // Toggle
+    header.classList.toggle('open', !isOpen);
+    body.classList.toggle('open', !isOpen);
+  }
+
+  // ==== REVIT API PANELS & TOOLS DATA (18 TOOLS, 4 PANELS) ====
+  const REVIT_API_PANELS = [
+    {
+      id: '2d-modify',
+      icon: '📐',
+      titleEn: '2D Modify & Drafting',
+      titleVi: '2D Modify & Triển Khai Bản Vẽ',
+      tools: [
+        {
+          name: 'Align Dim',
+          icon: 'images/tools/align-dim.svg',
+          file: 'align_dim_script.py',
+          descEn: 'Aligns multiple parallel dimension chains to a selected reference dimension line in one click for clean, consistent drawing layouts.',
+          descVi: 'Căn thẳng hàng nhanh nhiều chuỗi kích thước song song theo đường Dim chuẩn chỉ với 1 click, giúp bản vẽ sạch và đồng đều.',
+          code: `# -*- coding: utf-8 -*-
+"""Align multiple parallel dimensions to a reference dimension line."""
+from pyrevit import revit, DB
+from Autodesk.Revit.UI.Selection import ObjectType, ISelectionFilter
+
+doc, uidoc = revit.doc, revit.uidoc
+
+
+class DimensionFilter(ISelectionFilter):
+    def AllowElement(self, elem):
+        return isinstance(elem, DB.Dimension) and elem.Curve is not None
+    def AllowReference(self, ref, pt):
+        return False
+
+
+def get_move_vector(target_dim, ref_origin, ref_dir):
+    dim_line = target_dim.Curve
+    if not isinstance(dim_line, DB.Line):
+        return None
+    if abs(dim_line.Direction.DotProduct(ref_dir)) < 0.999:
+        return None
+    diff = ref_origin - dim_line.Origin
+    return diff - ref_dir.Multiply(diff.DotProduct(ref_dir))
+
+
+def main():
+    sel = DimensionFilter()
+    try:
+        ref_pick = uidoc.Selection.PickObject(ObjectType.Element, sel, "Select reference Dimension")
+        picks = uidoc.Selection.PickObjects(ObjectType.Element, sel, "Select Dimensions to align")
+    except Exception:
+        return
+
+    ref_dim = doc.GetElement(ref_pick.ElementId)
+    ref_origin = ref_dim.Curve.Origin
+    ref_dir = ref_dim.Curve.Direction.Normalize()
+
+    with revit.Transaction("Align Dimensions"):
+        for p in picks:
+            if p.ElementId == ref_dim.Id:
+                continue
+            dim = doc.GetElement(p.ElementId)
+            vec = get_move_vector(dim, ref_origin, ref_dir)
+            if vec and vec.GetLength() > 1e-6:
+                DB.ElementTransformUtils.MoveElement(doc, dim.Id, vec)
+
+
+if __name__ == "__main__":
+    main()`
+        },
+        {
+          name: 'Datum Controller',
+          icon: 'images/tools/datum-controller.svg',
+          file: 'datum_controller_script.py',
+          descEn: 'Batch toggles Grid & Level bubbles (End 0 / End 1) and switches 2D/3D extents across active views.',
+          descVi: 'Bật/tắt hàng loạt ký hiệu đầu trục (Grid) & cao độ (Level) và chuyển đổi chế độ 2D/3D extents trên view hiện hành.',
+          code: `# -*- coding: utf-8 -*-
+"""Batch control Grid/Level bubble visibility and 2D/3D extents."""
+from pyrevit import revit, DB, forms
+
+doc = revit.doc
+view = doc.ActiveView
+
+ACTION_MAP = [
+    "Show End 0 Bubble",
+    "Show End 1 Bubble",
+    "Show Both Bubbles",
+    "Switch Extents to 2D",
+    "Switch Extents to 3D",
+]
+
+
+def apply_datum_action(datums, action):
+    end0, end1 = DB.DatumEnds.End0, DB.DatumEnds.End1
+    with revit.Transaction("Datum Controller"):
+        for d in datums:
+            if action == "Show End 0 Bubble":
+                d.ShowBubbleInView(end0, view)
+                d.HideBubbleInView(end1, view)
+            elif action == "Show End 1 Bubble":
+                d.HideBubbleInView(end0, view)
+                d.ShowBubbleInView(end1, view)
+            elif action == "Show Both Bubbles":
+                d.ShowBubbleInView(end0, view)
+                d.ShowBubbleInView(end1, view)
+            elif action == "Switch Extents to 2D":
+                d.SetDatumExtentType(end0, view, DB.DatumExtentType.ViewSpecific)
+                d.SetDatumExtentType(end1, view, DB.DatumExtentType.ViewSpecific)
+            elif action == "Switch Extents to 3D":
+                d.SetDatumExtentType(end0, view, DB.DatumExtentType.Model)
+                d.SetDatumExtentType(end1, view, DB.DatumExtentType.Model)
+
+
+def main():
+    datums = [e for e in revit.get_selection() if isinstance(e, DB.DatumPlane)]
+    if not datums:
+        datums = list(DB.FilteredElementCollector(doc, view.Id)
+                      .OfClass(DB.DatumPlane).WhereElementIsNotElementType())
+    action = forms.CommandSwitchWindow.show(ACTION_MAP, message="Select Datum Action:")
+    if action and datums:
+        apply_datum_action(datums, action)
+
+
+if __name__ == "__main__":
+    main()`
+        },
+        {
+          name: 'Grid to Crop',
+          icon: 'images/tools/grid-to-crop.svg',
+          file: 'grid_to_crop_script.py',
+          descEn: 'Trims and aligns all Grid 2D extents cleanly to the active view Crop Region boundary with a uniform offset.',
+          descVi: 'Tự động cắt gọn và căn đều toàn bộ đầu trục lưới theo khung Crop Region của view hiện tại với khoảng hở đồng nhất.',
+          code: `# -*- coding: utf-8 -*-
+"""Trim 2D Grid extents cleanly to the active view CropBox with uniform offset."""
+from pyrevit import revit, DB, forms
+
+doc = revit.doc
+view = doc.ActiveView
+OFFSET_MM = 12.0  # Paper offset outside crop box
+
+
+def trim_grid_to_crop(grid, crop_min, crop_max, offset_ft):
+    curves = grid.GetCurvesInView(DB.DatumExtentType.ViewSpecific, view)
+    if not curves or not isinstance(curves[0], DB.Line):
+        return
+    line = curves[0]
+    p0, p1 = line.GetEndPoint(0), line.GetEndPoint(1)
+    dx, dy = abs(p1.X - p0.X), abs(p1.Y - p0.Y)
+
+    if dx < 1e-4:  # Vertical grid
+        new_p0 = DB.XYZ(p0.X, crop_min.Y - offset_ft, p0.Z)
+        new_p1 = DB.XYZ(p0.X, crop_max.Y + offset_ft, p0.Z)
+    elif dy < 1e-4:  # Horizontal grid
+        new_p0 = DB.XYZ(crop_min.X - offset_ft, p0.Y, p0.Z)
+        new_p1 = DB.XYZ(crop_max.X + offset_ft, p0.Y, p0.Z)
+    else:
+        return
+
+    grid.SetDatumExtentType(DB.DatumEnds.End0, view, DB.DatumExtentType.ViewSpecific)
+    grid.SetDatumExtentType(DB.DatumEnds.End1, view, DB.DatumExtentType.ViewSpecific)
+    grid.SetCurveInView(DB.DatumExtentType.ViewSpecific, view, DB.Line.CreateBound(new_p0, new_p1))
+
+
+def main():
+    if not view.CropBoxActive:
+        forms.alert("Please enable Crop View first.")
+        return
+    crop = view.CropBox
+    offset_ft = (OFFSET_MM / 304.8) * view.Scale
+    grids = DB.FilteredElementCollector(doc, view.Id).OfClass(DB.Grid).ToElements()
+
+    with revit.Transaction("Grid to Crop"):
+        for g in grids:
+            trim_grid_to_crop(g, crop.Min, crop.Max, offset_ft)
+
+
+if __name__ == "__main__":
+    main()`
+        },
+        {
+          name: 'Modify Dim',
+          icon: 'images/tools/modify-dim.svg',
+          file: 'modify_dim_script.py',
+          descEn: 'Batch edits selected dimensions: adds prefix/suffix text, sets Above/Below notes, or resets overridden values.',
+          descVi: 'Chỉnh sửa hàng loạt Dim đang chọn: thêm tiền tố/hậu tố, ghi chú Above/Below hoặc khôi phục giá trị kích thước gốc.',
+          code: `# -*- coding: utf-8 -*-
+"""Batch edit Dimension prefix, suffix, or reset overridden values."""
+from pyrevit import revit, DB, forms
+
+doc = revit.doc
+
+
+def iter_segments(dim):
+    if dim.NumberOfSegments > 0:
+        for seg in dim.Segments:
+            yield seg
+    else:
+        yield dim
+
+
+def main():
+    dims = [e for e in revit.get_selection() if isinstance(e, DB.Dimension)]
+    if not dims:
+        forms.alert("Please select at least one Dimension.")
+        return
+
+    mode = forms.CommandSwitchWindow.show(
+        ["Add Prefix / Suffix", "Reset Value Overrides", "Reset Text Position"],
+        message="Choose Modify Dim Action:"
+    )
+    if not mode:
+        return
+
+    prefix = suffix = ""
+    if mode == "Add Prefix / Suffix":
+        prefix = forms.ask_for_string(prompt="Prefix (leave blank to skip):") or ""
+        suffix = forms.ask_for_string(prompt="Suffix (leave blank to skip):") or ""
+
+    with revit.Transaction("Modify Dimensions"):
+        for dim in dims:
+            for seg in iter_segments(dim):
+                if mode == "Add Prefix / Suffix":
+                    if prefix:
+                        seg.Prefix = prefix
+                    if suffix:
+                        seg.Suffix = suffix
+                elif mode == "Reset Value Overrides":
+                    seg.ValueOverride = ""
+                elif mode == "Reset Text Position":
+                    seg.ResetTextPosition()
+
+
+if __name__ == "__main__":
+    main()`
+        },
+        {
+          name: 'Dim Tools',
+          icon: 'images/tools/dim-tools.svg',
+          file: 'dim_tools_script.py',
+          descEn: 'Automatically generates overall and chain dimension strings across parallel Grids, Walls, or Structural Columns.',
+          descVi: 'Tự động tạo chuỗi kích thước chi tiết và kích thước tổng cho hệ lưới trục, tường hoặc cột song song trong mặt bằng.',
+          code: `# -*- coding: utf-8 -*-
+"""Auto-create chain and overall dimension lines across parallel Grids."""
+from pyrevit import revit, DB, forms
+
+doc = revit.doc
+view = doc.ActiveView
+
+
+def sort_grids_along_axis(grids):
+    ref_dir = grids[0].Curve.Direction.Normalize()
+    perp = DB.XYZ(-ref_dir.Y, ref_dir.X, 0)
+    return sorted(grids, key=lambda g: g.Curve.Origin.DotProduct(perp)), perp
+
+
+def create_grid_dim(grids, offset_ft):
+    sorted_g, perp = sort_grids_along_axis(grids)
+    ref_arr = DB.ReferenceArray()
+    for g in sorted_g:
+        ref_arr.Append(DB.Reference(g))
+
+    p_start = sorted_g[0].Curve.GetEndPoint(0)
+    p_end = sorted_g[-1].Curve.GetEndPoint(0)
+    shift = sorted_g[0].Curve.Direction.Normalize().Multiply(offset_ft)
+    dim_line = DB.Line.CreateBound(p_start + shift, p_end + shift)
+    return doc.Create.NewDimension(view, dim_line, ref_arr)
+
+
+def main():
+    grids = [e for e in revit.get_selection() if isinstance(e, DB.Grid)]
+    if len(grids) < 2:
+        forms.alert("Select at least 2 parallel Grids to dimension.")
+        return
+
+    spacing_ft = (10.0 / 304.8) * view.Scale
+    with revit.Transaction("Auto Dim Grids"):
+        create_grid_dim(grids, spacing_ft)          # Chain dimension
+        create_grid_dim([grids[0], grids[-1]], spacing_ft * 2.0)  # Overall dim
+
+
+if __name__ == "__main__":
+    main()`
+        },
+        {
+          name: 'Grid From Wall/Beam',
+          icon: 'images/tools/grid-from-wall-beam.svg',
+          file: 'grid_from_wall_beam_script.py',
+          descEn: 'Automatically generates Datum Grids along the centerlines of selected Walls or Structural Framing beams.',
+          descVi: 'Tự động sinh hệ lưới trục (Grid) chuẩn theo tim của các đối tượng Tường hoặc Dầm kết cấu được chọn.',
+          code: `# -*- coding: utf-8 -*-
+"""Create Datum Grids automatically from selected Wall or Beam centerlines."""
+from pyrevit import revit, DB, forms
+
+doc = revit.doc
+EXTEND_FT = 1500.0 / 304.8  # Extend grid ends by 1500 mm
+
+
+def extract_centerline(elem):
+    loc = elem.Location
+    if not isinstance(loc, DB.LocationCurve):
+        return None
+    curve = loc.Curve
+    if not isinstance(curve, DB.Line):
+        return None
+    p0 = DB.XYZ(curve.GetEndPoint(0).X, curve.GetEndPoint(0).Y, 0.0)
+    p1 = DB.XYZ(curve.GetEndPoint(1).X, curve.GetEndPoint(1).Y, 0.0)
+    direction = (p1 - p0).Normalize()
+    return DB.Line.CreateBound(p0 - direction.Multiply(EXTEND_FT),
+                               p1 + direction.Multiply(EXTEND_FT))
+
+
+def main():
+    selected = [
+        e for e in revit.get_selection()
+        if isinstance(e, DB.Wall) or
+        (isinstance(e, DB.FamilyInstance) and e.Category.Id.IntegerValue == int(DB.BuiltInCategory.OST_StructuralFraming))
+    ]
+    if not selected:
+        forms.alert("Select one or more Walls or Structural Beams.")
+        return
+
+    created = 0
+    with revit.Transaction("Create Grids From Wall/Beam"):
+        for elem in selected:
+            line = extract_centerline(elem)
+            if line:
+                DB.Grid.Create(doc, line)
+                created += 1
+
+    forms.alert("Created {} Grid(s) from selected centerlines.".format(created))
+
+
+if __name__ == "__main__":
+    main()`
+        }
+      ]
+    },
+    {
+      id: 'check-qaqc',
+      icon: '🔍',
+      titleEn: 'Check & QA/QC',
+      titleVi: 'Check & Kiểm Soát Chất Lượng (QA/QC)',
+      tools: [
+        {
+          name: 'Check Visibility & Tags',
+          icon: 'images/tools/check-visibility-tags.svg',
+          file: 'check_visibility_tags_script.py',
+          descEn: 'Audits visible elements in the active view to flag untagged components and ensure complete drawing annotations.',
+          descVi: 'Rà soát các cấu kiện hiển thị trên view hiện tại để phát hiện đối tượng chưa được gắn Tag, tránh sót ghi chú bản vẽ.',
+          code: `# -*- coding: utf-8 -*-
+"""Audit active view for visible elements missing IndependentTag annotations."""
+from pyrevit import revit, DB, script
+
+doc = revit.doc
+view = doc.ActiveView
+output = script.get_output()
+
+CHECK_CATEGORIES = [
+    DB.BuiltInCategory.OST_StructuralColumns,
+    DB.BuiltInCategory.OST_StructuralFraming,
+    DB.BuiltInCategory.OST_Walls,
+    DB.BuiltInCategory.OST_Doors,
+    DB.BuiltInCategory.OST_Windows,
+]
+
+
+def get_tagged_ids(target_view):
+    tagged = set()
+    tags = DB.FilteredElementCollector(doc, target_view.Id).OfClass(DB.IndependentTag)
+    for tag in tags:
+        for tid in tag.GetTaggedLocalElementIds():
+            tagged.add(tid.IntegerValue)
+    return tagged
+
+
+def main():
+    tagged_ids = get_tagged_ids(view)
+    untagged = []
+
+    for bic in CHECK_CATEGORIES:
+        elems = (DB.FilteredElementCollector(doc, view.Id)
+                 .OfCategory(bic).WhereElementIsNotElementType().ToElements())
+        for e in elems:
+            if e.Id.IntegerValue not in tagged_ids:
+                untagged.append(e)
+
+    output.print_md("### Untag QA/QC Report — '{}'".format(view.Name))
+    output.print_md("Found **{}** visible untagged element(s).".format(len(untagged)))
+    if untagged:
+        revit.get_selection().set_to([e.Id for e in untagged])
+
+
+if __name__ == "__main__":
+    main()`
+        },
+        {
+          name: 'Check 3D Clash',
+          icon: 'images/tools/check-3d-clash.svg',
+          file: 'check_3d_clash_script.py',
+          descEn: 'Performs rapid solid-intersection clash detection between structural & architectural elements directly inside Revit.',
+          descVi: 'Kiểm tra va chạm hình học 3D giữa các nhóm cấu kiện Kiến trúc & Kết cấu trực tiếp trong Revit với báo cáo ID bấm nhảy nhanh.',
+          code: `# -*- coding: utf-8 -*-
+"""Fast solid-intersection 3D clash checker between two element sets."""
+from pyrevit import revit, DB, script
+
+doc = revit.doc
+output = script.get_output()
+
+
+def find_clashes(cat_a, cat_b):
+    elems_a = (DB.FilteredElementCollector(doc)
+               .OfCategory(cat_a).WhereElementIsNotElementType().ToElements())
+    clashes = []
+    for elem in elems_a:
+        solid_filter = DB.ElementIntersectsElementFilter(elem)
+        hits = (DB.FilteredElementCollector(doc)
+                .OfCategory(cat_b).WhereElementIsNotElementType()
+                .WherePasses(solid_filter).ToElements())
+        for hit in hits:
+            if hit.Id != elem.Id:
+                clashes.append((elem, hit))
+    return clashes
+
+
+def main():
+    clashes = find_clashes(
+        DB.BuiltInCategory.OST_StructuralFraming,
+        DB.BuiltInCategory.OST_Walls
+    )
+    output.print_md("### 3D Clash Check (Beams vs Walls): **{}** clash(es)".format(len(clashes)))
+    for i, (a, b) in enumerate(clashes, 1):
+        print("{}. Beam {} <-> Wall {}".format(
+            i, output.linkify(a.Id), output.linkify(b.Id)
+        ))
+
+
+if __name__ == "__main__":
+    main()`
+        },
+        {
+          name: 'Drawing Compare',
+          icon: 'images/tools/drawing-compare.svg',
+          file: 'drawing_compare_script.py',
+          descEn: 'Compares two views or drawing revisions to detect added, deleted, or geometrically modified elements.',
+          descVi: 'So sánh hai bản vẽ hoặc hai phiên bản view để liệt kê nhanh các cấu kiện thêm mới, bị xóa hoặc thay đổi vị trí.',
+          code: `# -*- coding: utf-8 -*-
+"""Compare visible elements between two Revit views for drawing revision QA/QC."""
+from pyrevit import revit, DB, forms, script
+
+doc = revit.doc
+output = script.get_output()
+
+
+def snapshot_view(view):
+    snap = {}
+    elems = DB.FilteredElementCollector(doc, view.Id).WhereElementIsNotElementType()
+    for e in elems:
+        bb = e.get_BoundingBox(view)
+        if bb:
+            sig = (round(bb.Min.X, 3), round(bb.Min.Y, 3), round(bb.Max.X, 3), round(bb.Max.Y, 3))
+            snap[e.Id.IntegerValue] = (e, sig)
+    return snap
+
+
+def main():
+    views = forms.select_views(title="Select 2 Views to Compare", multiple=True)
+    if not views or len(views) != 2:
+        forms.alert("Please select exactly 2 views.")
+        return
+
+    s1, s2 = snapshot_view(views[0]), snapshot_view(views[1])
+    added = [s2[k][0] for k in s2 if k not in s1]
+    removed = [s1[k][0] for k in s1 if k not in s2]
+    moved = [s2[k][0] for k in s2 if k in s1 and s2[k][1] != s1[k][1]]
+
+    output.print_md("### Drawing Compare: '{}' vs '{}'".format(views[0].Name, views[1].Name))
+    output.print_md("- **Added:** {} | **Removed:** {} | **Modified:** {}".format(
+        len(added), len(removed), len(moved)
+    ))
+
+
+if __name__ == "__main__":
+    main()`
+        },
+        {
+          name: 'Filter Manager',
+          icon: 'images/tools/filter-manager.svg',
+          file: 'filter_manager_script.py',
+          descEn: 'Batch-copies View Filters and graphic overrides from a template or source view to multiple target views.',
+          descVi: 'Quản lý và sao chép hàng loạt View Filter cùng thiết lập hiển thị màu sắc từ view mẫu sang nhiều view đích.',
+          code: `# -*- coding: utf-8 -*-
+"""Batch copy View Filters and graphic overrides from active view to target views."""
+from pyrevit import revit, DB, forms
+
+doc = revit.doc
+src_view = doc.ActiveView
+
+
+def copy_filters_to_views(filter_ids, target_views):
+    with revit.Transaction("Copy View Filters"):
+        for tv in target_views:
+            existing = set(tv.GetFilters())
+            for fid in filter_ids:
+                if fid not in existing:
+                    tv.AddFilter(fid)
+                tv.SetFilterOverrides(fid, src_view.GetFilterOverrides(fid))
+                tv.SetFilterVisibility(fid, src_view.GetFilterVisibility(fid))
+
+
+def main():
+    src_filters = list(src_view.GetFilters())
+    if not src_filters:
+        forms.alert("Active view has no View Filters.")
+        return
+
+    f_map = {doc.GetElement(fid).Name: fid for fid in src_filters}
+    picked_names = forms.SelectFromList.show(
+        sorted(f_map.keys()), title="Select Filters to Copy", multiselect=True
+    )
+    target_views = forms.select_views(title="Select Target Views", multiple=True)
+    if picked_names and target_views:
+        copy_filters_to_views([f_map[n] for n in picked_names], target_views)
+        forms.alert("Synced {} filter(s) to {} view(s).".format(len(picked_names), len(target_views)))
+
+
+if __name__ == "__main__":
+    main()`
+        },
+        {
+          name: 'Find in Views',
+          icon: 'images/tools/find-in-views.svg',
+          file: 'find_in_views_script.py',
+          descEn: 'Locates every View and Sheet where the selected element is visible and opens the chosen view in one click.',
+          descVi: 'Tìm kiếm toàn bộ các View và bản vẽ Sheet đang hiển thị đối tượng được chọn và mở nhanh View đó chỉ với 1 click.',
+          code: `# -*- coding: utf-8 -*-
+"""Find all Views displaying the selected element and jump directly to it."""
+from pyrevit import revit, DB, forms
+
+doc, uidoc = revit.doc, revit.uidoc
+
+
+def find_views_containing(elem_id):
+    matched = []
+    all_views = DB.FilteredElementCollector(doc).OfClass(DB.View).ToElements()
+    for v in all_views:
+        if v.IsTemplate or v.ViewType in (DB.ViewType.Schedule, DB.ViewType.DrawingSheet):
+            continue
+        try:
+            ids = DB.FilteredElementCollector(doc, v.Id).ToElementIds()
+            if elem_id in ids:
+                matched.append(v)
+        except Exception:
+            continue
+    return matched
+
+
+def main():
+    sel = list(revit.get_selection())
+    if not sel:
+        forms.alert("Please select an element first.")
+        return
+
+    target = sel[0]
+    views = find_views_containing(target.Id)
+    if not views:
+        forms.alert("Element is not visible in any model view.")
+        return
+
+    v_map = {"[{}] {}".format(v.ViewType, v.Name): v for v in views}
+    picked = forms.SelectFromList.show(sorted(v_map.keys()), title="Jump to View:")
+    if picked:
+        uidoc.ActiveView = v_map[picked]
+        uidoc.ShowElements(target.Id)
+
+
+if __name__ == "__main__":
+    main()`
+        },
+        {
+          name: 'Quick Isolate',
+          icon: 'images/tools/quick-isolate.svg',
+          file: 'quick_isolate_script.py',
+          descEn: 'Instantly isolates all elements in the active view matching the picked element Category or Family Type.',
+          descVi: 'Cô lập tức thời toàn bộ cấu kiện cùng Category hoặc cùng Family Type với đối tượng vừa chọn trên view hiện tại.',
+          code: `# -*- coding: utf-8 -*-
+"""Temporarily isolate elements in active view matching Category or Family Type."""
+from System.Collections.Generic import List
+from pyrevit import revit, DB, forms
+
+doc = revit.doc
+view = doc.ActiveView
+
+
+def main():
+    sel = list(revit.get_selection())
+    if not sel:
+        forms.alert("Select a sample element to isolate.")
+        return
+
+    ref = sel[0]
+    mode = forms.CommandSwitchWindow.show(["Same Family Type", "Same Category"], message="Isolate by:")
+    if not mode:
+        return
+
+    elems = (DB.FilteredElementCollector(doc, view.Id)
+             .OfCategoryId(ref.Category.Id)
+             .WhereElementIsNotElementType().ToElements())
+
+    if mode == "Same Family Type":
+        ref_type = ref.GetTypeId()
+        ids = [e.Id for e in elems if e.GetTypeId() == ref_type]
+    else:
+        ids = [e.Id for e in elems]
+
+    with revit.Transaction("Quick Isolate"):
+        view.IsolateElementsTemporary(List[DB.ElementId](ids))
+
+
+if __name__ == "__main__":
+    main()`
+        },
+        {
+          name: 'Quick Filter',
+          icon: 'images/tools/quick-filter.svg',
+          file: 'quick_filter_script.py',
+          descEn: 'Interactively filters the active selection by Category, Family, or Type to accelerate multi-element editing.',
+          descVi: 'Lọc nhanh tập đối tượng đang quét chọn theo Category, Family hoặc Type giúp chỉnh sửa hàng loạt không bị nhầm lẫn.',
+          code: `# -*- coding: utf-8 -*-
+"""Filter current Revit selection interactively by Category & Type name."""
+from collections import defaultdict
+from pyrevit import revit, DB, forms
+
+doc = revit.doc
+
+
+def main():
+    sel = list(revit.get_selection())
+    if not sel:
+        forms.alert("Please make a selection first.")
+        return
+
+    groups = defaultdict(list)
+    for elem in sel:
+        cat_name = elem.Category.Name if elem.Category else "Other"
+        etype = doc.GetElement(elem.GetTypeId())
+        type_name = DB.Element.Name.__get__(etype) if etype else "No Type"
+        label = "{}  |  {}  ({})".format(cat_name, type_name, elem.Category.Id.IntegerValue)
+        groups[label].append(elem.Id)
+
+    display_map = {"{}  [{}]".format(k, len(v)): v for k, v in groups.items()}
+    picked = forms.SelectFromList.show(
+        sorted(display_map.keys()), title="Quick Filter Selection", multiselect=True
+    )
+    if picked:
+        keep_ids = [eid for key in picked for eid in display_map[key]]
+        revit.get_selection().set_to(keep_ids)
+
+
+if __name__ == "__main__":
+    main()`
+        }
+      ]
+    },
+    {
+      id: 'create-3d',
+      icon: '🧱',
+      titleEn: 'Create 3D & Duplicate',
+      titleVi: 'Dựng Hình 3D & Tạo Type Hàng Loạt',
+      tools: [
+        {
+          name: 'Create Slab',
+          icon: 'images/tools/create-slab.svg',
+          file: 'create_slab_script.py',
+          descEn: 'Generates structural floor slabs automatically from closed loops of selected beams or walls on the active level.',
+          descVi: 'Tự động tạo sàn kết cấu từ biên khép kín của các dầm hoặc tường được chọn, gán đúng tầng và cao độ hoàn thiện.',
+          code: `# -*- coding: utf-8 -*-
+"""Automatically create a structural Floor slab from closed Beam/Wall loops."""
+from System.Collections.Generic import List
+from pyrevit import revit, DB, forms
+
+doc = revit.doc
+
+
+def build_curve_loop(elements, level_z):
+    curves = []
+    for e in elements:
+        if isinstance(e.Location, DB.LocationCurve):
+            c = e.Location.Curve
+            p0 = DB.XYZ(c.GetEndPoint(0).X, c.GetEndPoint(0).Y, level_z)
+            p1 = DB.XYZ(c.GetEndPoint(1).X, c.GetEndPoint(1).Y, level_z)
+            curves.append(DB.Line.CreateBound(p0, p1))
+    return DB.CurveLoop.Create(curves)
+
+
+def main():
+    sel = list(revit.get_selection())
+    if len(sel) < 3:
+        forms.alert("Select boundary Beams or Walls forming a closed loop.")
+        return
+
+    floor_types = DB.FilteredElementCollector(doc).OfClass(DB.FloorType).ToElements()
+    levels = DB.FilteredElementCollector(doc).OfClass(DB.Level).ToElements()
+    f_type = forms.SelectFromList.show(floor_types, name_attr="Name", title="Select Slab Type")
+    level = forms.SelectFromList.show(levels, name_attr="Name", title="Select Level")
+    if not (f_type and level):
+        return
+
+    loop = build_curve_loop(sel, level.Elevation)
+    loops = List[DB.CurveLoop]([loop])
+    with revit.Transaction("Create Slab From Boundary"):
+        DB.Floor.Create(doc, loops, f_type.Id, level.Id)
+
+
+if __name__ == "__main__":
+    main()`
+        },
+        {
+          name: 'Duplicate Tools',
+          icon: 'images/tools/duplicate-tools.svg',
+          file: 'duplicate_tools_script.py',
+          descEn: 'Batch-creates Column, Beam, Wall, and Slab Family Types directly from CSV/Excel schedules (TypeName, b, h, Material).',
+          descVi: 'Tự động nhân bản hàng loạt Family Type (Cột, Dầm, Tường, Sàn) từ bảng Excel/CSV với đúng tiết diện b × h và vật liệu.',
+          code: `# -*- coding: utf-8 -*-
+"""Batch duplicate Structural Column/Beam types from a CSV/Excel table."""
+import csv
+from pyrevit import revit, DB, forms
+
+doc = revit.doc
+MM_TO_FT = 1.0 / 304.8
+
+
+def set_param_mm(elem_type, names, val_mm):
+    for n in names:
+        p = elem_type.LookupParameter(n)
+        if p and not p.IsReadOnly:
+            p.Set(float(val_mm) * MM_TO_FT)
+            return
+
+
+def main():
+    csv_path = forms.pick_file(file_ext="csv", title="Select Type Schedule (CSV)")
+    if not csv_path:
+        return
+
+    base_types = (DB.FilteredElementCollector(doc)
+                  .OfCategory(DB.BuiltInCategory.OST_StructuralColumns)
+                  .WhereElementIsElementType().ToElements())
+    template = forms.SelectFromList.show(base_types, name_attr="Name", title="Select Base Family Type")
+    if not template:
+        return
+
+    existing_names = {DB.Element.Name.__get__(t) for t in base_types}
+    created = 0
+
+    with open(csv_path, "r") as f:
+        rows = list(csv.DictReader(f))
+
+    with revit.Transaction("Batch Duplicate Family Types"):
+        for row in rows:
+            name = row["TypeName"].strip()
+            if not name or name in existing_names:
+                continue
+            new_type = template.Duplicate(name)
+            set_param_mm(new_type, ["b", "Width"], row["b"])
+            set_param_mm(new_type, ["h", "Height", "Depth"], row["h"])
+            existing_names.add(name)
+            created += 1
+
+    forms.alert("Successfully created {} new Family Type(s).".format(created))
+
+
+if __name__ == "__main__":
+    main()`
+        }
+      ]
+    },
+    {
+      id: 'modify',
+      icon: '🔧',
+      titleEn: 'Geometry Modify',
+      titleVi: 'Modify & Xử Lý Giao Cắt',
+      tools: [
+        {
+          name: 'Beam Join',
+          icon: 'images/tools/beam-join.svg',
+          file: 'beam_join_script.py',
+          descEn: 'Batch-joins structural beams with intersecting columns, walls, and slabs following configurable priority order.',
+          descVi: 'Tự động Join hàng loạt Dầm kết cấu với Cột, Tường và Sàn giao cắt theo thứ tự ưu tiên chuẩn mô hình kết cấu.',
+          code: `# -*- coding: utf-8 -*-
+"""Batch join structural Beams with intersecting Columns (Column cuts Beam)."""
+from pyrevit import revit, DB, forms
+
+doc = revit.doc
+
+
+def ensure_join_priority(primary, secondary):
+    if not DB.JoinGeometryUtils.AreElementsJoined(doc, primary, secondary):
+        DB.JoinGeometryUtils.JoinGeometry(doc, primary, secondary)
+    if not DB.JoinGeometryUtils.IsCuttingElementInJoin(doc, primary, secondary):
+        DB.JoinGeometryUtils.SwitchJoinOrder(doc, primary, secondary)
+
+
+def main():
+    beams = [
+        e for e in revit.get_selection()
+        if e.Category and e.Category.Id.IntegerValue == int(DB.BuiltInCategory.OST_StructuralFraming)
+    ]
+    if not beams:
+        beams = (DB.FilteredElementCollector(doc, doc.ActiveView.Id)
+                 .OfCategory(DB.BuiltInCategory.OST_StructuralFraming)
+                 .WhereElementIsNotElementType().ToElements())
+
+    count = 0
+    with revit.Transaction("Batch Beam Join"):
+        for beam in beams:
+            hits = (DB.FilteredElementCollector(doc)
+                    .OfCategory(DB.BuiltInCategory.OST_StructuralColumns)
+                    .WhereElementIsNotElementType()
+                    .WherePasses(DB.ElementIntersectsElementFilter(beam))
+                    .ToElements())
+            for col in hits:
+                try:
+                    ensure_join_priority(col, beam)
+                    count += 1
+                except Exception:
+                    continue
+
+    forms.alert("Processed {} Beam-Column join(s).".format(count))
+
+
+if __name__ == "__main__":
+    main()`
+        },
+        {
+          name: 'Join & Cut',
+          icon: 'images/tools/join-cut.svg',
+          file: 'join_cut_script.py',
+          descEn: 'Joins or switches join order across selected categories in bulk to eliminate overlapping volumes for accurate QTO.',
+          descVi: 'Join/Unjoin và đảo thứ tự cắt hàng loạt giữa các nhóm cấu kiện giao nhau, đảm bảo bóc tách khối lượng (QTO) chính xác.',
+          code: `# -*- coding: utf-8 -*-
+"""Bulk Join / Switch Join Order between two structural categories."""
+from pyrevit import revit, DB, forms
+
+doc = revit.doc
+
+CAT_MAP = {
+    "Structural Columns": DB.BuiltInCategory.OST_StructuralColumns,
+    "Structural Framing": DB.BuiltInCategory.OST_StructuralFraming,
+    "Floors": DB.BuiltInCategory.OST_Floors,
+    "Walls": DB.BuiltInCategory.OST_Walls,
+}
+
+
+def main():
+    cut_name = forms.SelectFromList.show(sorted(CAT_MAP.keys()), title="1. Cutting Category (Priority)")
+    target_name = forms.SelectFromList.show(sorted(CAT_MAP.keys()), title="2. Cut Category (Secondary)")
+    if not (cut_name and target_name) or cut_name == target_name:
+        return
+
+    cutters = (DB.FilteredElementCollector(doc, doc.ActiveView.Id)
+               .OfCategory(CAT_MAP[cut_name]).WhereElementIsNotElementType().ToElements())
+
+    joined = 0
+    with revit.Transaction("Bulk Join & Cut"):
+        for c in cutters:
+            hits = (DB.FilteredElementCollector(doc, doc.ActiveView.Id)
+                    .OfCategory(CAT_MAP[target_name]).WhereElementIsNotElementType()
+                    .WherePasses(DB.ElementIntersectsElementFilter(c)).ToElements())
+            for h in hits:
+                try:
+                    if not DB.JoinGeometryUtils.AreElementsJoined(doc, c, h):
+                        DB.JoinGeometryUtils.JoinGeometry(doc, c, h)
+                    if not DB.JoinGeometryUtils.IsCuttingElementInJoin(doc, c, h):
+                        DB.JoinGeometryUtils.SwitchJoinOrder(doc, c, h)
+                    joined += 1
+                except Exception:
+                    continue
+
+    forms.alert("Joined & ordered {} element pair(s).".format(joined))
+
+
+if __name__ == "__main__":
+    main()`
+        },
+        {
+          name: 'Wall Join',
+          icon: 'images/tools/wall-join.svg',
+          file: 'wall_join_script.py',
+          descEn: 'Batch toggles Allow/Disallow Wall End Joins for selected walls to prevent unintended corner distortion.',
+          descVi: 'Bật/tắt hàng loạt chế độ tự động nối đầu tường (Allow/Disallow Wall Join) giúp kiểm soát góc tường sạch và chính xác.',
+          code: `# -*- coding: utf-8 -*-
+"""Batch Allow or Disallow Wall end-joins on selected Walls."""
+from pyrevit import revit, DB, forms
+
+doc = revit.doc
+
+
+def main():
+    walls = [e for e in revit.get_selection() if isinstance(e, DB.Wall)]
+    if not walls:
+        forms.alert("Please select one or more Walls.")
+        return
+
+    action = forms.CommandSwitchWindow.show(
+        ["Disallow Join (Both Ends)", "Allow Join (Both Ends)"],
+        message="Wall Join Mode:"
+    )
+    if not action:
+        return
+
+    with revit.Transaction("Batch Wall Join"):
+        for wall in walls:
+            for end_idx in (0, 1):
+                if action.startswith("Disallow"):
+                    DB.WallUtils.DisallowWallJoinAtEnd(wall, end_idx)
+                else:
+                    DB.WallUtils.AllowWallJoinAtEnd(wall, end_idx)
+
+    forms.alert("Updated end-join state for {} wall(s).".format(len(walls)))
+
+
+if __name__ == "__main__":
+    main()`
+        }
+      ]
+    }
+  ];
+
+  // ==== REVIT API TOOL CODE DRAWER & RENDERER ====
+  function toggleToolCode(btn) {
+    const item = btn.closest('.api-tool-item');
+    const drawer = item.querySelector('.api-code-drawer');
+    const isOpen = drawer.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    btn.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  function toggleApiPanel(header) {
+    header.closest('.api-panel-group').classList.toggle('collapsed');
+  }
+
+  function filterApiPanel(panelId) {
+    document.querySelectorAll('.api-filter-pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.filter === panelId);
+    });
+    document.querySelectorAll('.api-panel-group').forEach(group => {
+      const show = panelId === 'all' || group.dataset.panel === panelId;
+      group.classList.toggle('hidden', !show);
+      if (panelId === 'all') group.classList.add('collapsed');
+      else if (show) group.classList.remove('collapsed');
+    });
+  }
+
+  function copyToolCode(btn) {
+    const codeEl = btn.closest('.code-window').querySelector('code');
+    const raw = codeEl.dataset.raw || codeEl.innerText;
+    const done = () => {
+      btn.classList.add('copied');
+      const en = btn.querySelector('.t-en');
+      const vi = btn.querySelector('.t-vi');
+      if (en) en.textContent = '✓ Copied';
+      if (vi) vi.textContent = '✓ Đã chép';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        if (en) en.textContent = 'Copy';
+        if (vi) vi.textContent = 'Sao chép';
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(raw).then(done).catch(() => {});
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = raw;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+
+  // Lightweight single-pass Python syntax highlighter
+  function highlightPython(code) {
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const tokenRe = /(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(from|import|as|def|class|return|if|elif|else|for|in|while|try|except|finally|with|pass|break|continue|and|or|not|is|None|True|False|lambda|raise|yield)\b|\b(doc|uidoc|DB|UI|revit|forms|script|FilteredElementCollector|Transaction|ElementTransformUtils|JoinGeometryUtils|WallUtils|XYZ|Line|Dimension|ObjectType|ISelectionFilter|StructuralType|Exception|isinstance|abs|len|range|print|sorted|round|float|int|set|list|dict|enumerate)\b|\b(\d+(?:\.\d+)?(?:e[+-]?\d+)?)\b/g;
+    let out = '';
+    let last = 0;
+    let m;
+    while ((m = tokenRe.exec(code)) !== null) {
+      if (m.index > last) out += esc(code.slice(last, m.index));
+      if (m[1]) out += '<span class="py-com">' + esc(m[1]) + '</span>';
+      else if (m[2]) out += '<span class="py-str">' + esc(m[2]) + '</span>';
+      else if (m[3]) out += '<span class="py-kw">' + esc(m[3]) + '</span>';
+      else if (m[4]) out += '<span class="py-cls">' + esc(m[4]) + '</span>';
+      else if (m[5]) out += '<span class="py-num">' + esc(m[5]) + '</span>';
+      last = tokenRe.lastIndex;
+    }
+    if (last < code.length) out += esc(code.slice(last));
+    return out;
+  }
+
+  function renderRevitApiPanels() {
+    const filtersEl = document.getElementById('apiPanelFilters');
+    const containerEl = document.getElementById('apiPanelsContainer');
+    if (!filtersEl || !containerEl) return;
+
+    const totalTools = REVIT_API_PANELS.reduce((acc, p) => acc + p.tools.length, 0);
+
+    // Filter pills
+    let pillsHtml = `
+      <button class="api-filter-pill active" data-filter="all" onclick="filterApiPanel('all')">
+        <span class="t-en">All Panels</span>
+        <span class="t-vi hidden">Tất Cả</span>
+        <span class="api-filter-count">${totalTools}</span>
+      </button>`;
+
+    REVIT_API_PANELS.forEach(panel => {
+      pillsHtml += `
+        <button class="api-filter-pill" data-filter="${panel.id}" onclick="filterApiPanel('${panel.id}')">
+          <span>${panel.icon}</span>
+          <span class="t-en">${panel.titleEn}</span>
+          <span class="t-vi hidden">${panel.titleVi}</span>
+          <span class="api-filter-count">${panel.tools.length}</span>
+        </button>`;
+    });
+    filtersEl.innerHTML = pillsHtml;
+
+    // Panel groups
+    let panelsHtml = '';
+    REVIT_API_PANELS.forEach(panel => {
+      const rowsHtml = panel.tools.map((tool, idx) => `
+        <div class="api-tool-item">
+          <div class="api-tool-row">
+            <div class="api-tool-icon">
+              <img src="${tool.icon}" alt="${tool.name} Icon" loading="lazy" />
+            </div>
+            <div>
+              <div class="api-tool-name">${tool.name}</div>
+              <span class="api-tool-cat">
+                <span class="t-en">${panel.titleEn.split('&')[0].trim()}</span>
+                <span class="t-vi hidden">${panel.titleVi.split('&')[0].trim()}</span>
+              </span>
+            </div>
+            <div class="api-tool-desc">
+              <span class="t-en">${tool.descEn}</span>
+              <span class="t-vi hidden">${tool.descVi}</span>
+            </div>
+            <div class="api-tool-action">
+              <button class="code-toggle-btn" onclick="toggleToolCode(this)" aria-expanded="false">
+                <span>&lt;/&gt;</span>
+                <span class="btn-label">
+                  <span class="t-en">Code</span>
+                  <span class="t-vi hidden">Xem Code</span>
+                </span>
+                <span class="chev">▼</span>
+              </button>
+            </div>
+          </div>
+          <div class="api-code-drawer">
+            <div class="code-window">
+              <div class="code-window-bar">
+                <div class="code-window-meta">
+                  <span>📄 ${tool.file}</span>
+                  <span class="code-lang-pill">Python · Revit API</span>
+                </div>
+                <button class="code-copy-btn" onclick="copyToolCode(this)">
+                  <span class="t-en">Copy</span>
+                  <span class="t-vi hidden">Sao chép</span>
+                </button>
+              </div>
+              <pre><code class="py-code" data-panel="${panel.id}" data-idx="${idx}"></code></pre>
+            </div>
+          </div>
+        </div>`).join('');
+
+      panelsHtml += `
+        <div class="api-panel-group collapsed" data-panel="${panel.id}">
+          <div class="api-panel-header" onclick="toggleApiPanel(this)">
+            <div class="api-panel-title">
+              <span>${panel.icon}</span>
+              <span class="t-en">${panel.titleEn}</span>
+              <span class="t-vi hidden">${panel.titleVi}</span>
+              <span class="api-panel-badge">${panel.tools.length} tools</span>
+            </div>
+            <span class="api-panel-chev">▼</span>
+          </div>
+          <div class="api-panel-body">
+            <div class="api-tool-list">
+              <div class="api-tool-head">
+                <div>Icon</div>
+                <div>
+                  <span class="t-en">Tool Name</span>
+                  <span class="t-vi hidden">Tên Tool</span>
+                </div>
+                <div>
+                  <span class="t-en">Function</span>
+                  <span class="t-vi hidden">Công Dụng</span>
+                </div>
+                <div>Code</div>
+              </div>
+              ${rowsHtml}
+            </div>
+          </div>
+        </div>`;
+    });
+
+    containerEl.innerHTML = panelsHtml;
+
+    // Populate highlighted Python code safely from data
+    containerEl.querySelectorAll('code.py-code').forEach(codeEl => {
+      const panel = REVIT_API_PANELS.find(p => p.id === codeEl.dataset.panel);
+      const raw = panel.tools[Number(codeEl.dataset.idx)].code;
+      codeEl.dataset.raw = raw;
+      codeEl.innerHTML = highlightPython(raw);
+    });
+  }
+
+  renderRevitApiPanels();
+
+  // ==== LIGHTBOX ====
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.getElementById('lightbox-img').src = '';
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeLightbox();
+      closeSkillModal();
+    }
+  });
+
+  // Click on gallery items or image placeholders — triggers lightbox full view
+  document.querySelectorAll('.gallery-item, .img-placeholder').forEach(el => {
+    el.addEventListener('click', () => {
+      const img = el.querySelector('img');
+      if (img) openLightbox(img.src);
+    });
+  });
+
+  // ==== SKILL DETAIL MODAL ====
+  const SKILL_REPO_BASE = 'https://github.com/hongoctan1910/tk-bim-agent-skills/blob/main/skills/';
+  const SKILL_DETAILS = {
+    'tk-bim-brainstorming': {
+      icon: '💡',
+      en: {
+        group: '1. Think & Plan First',
+        title: 'BIM Brainstorming & Solution Routing',
+        purpose: 'Turns a rough idea into a clear, approved plan before touching any Revit model or script.',
+        prompt: '“I want to automate modeling interior walls from incoming consultant CAD plans.”',
+        action: 'Instead of rushing to code, the AI asks 2 quick questions (single floor or multi-floor? fixed layers?), then compares 2 options: a Fixed 1-Click Tool (fast, breaks if layers change) vs. Adaptive AI (reads any CAD layout first) — and waits for your “OK”.',
+        result: 'You choose the right approach in 2 minutes instead of spending 3 hours building the wrong tool.'
+      },
+      vi: {
+        group: '1. Tư Duy & Phản Biện',
+        title: 'Lập Thiết Kế & Phân Luồng Giải Pháp',
+        purpose: 'Biến ý tưởng sơ bộ thành phương án rõ ràng và được duyệt trước khi đụng vào mô hình Revit hay code.',
+        prompt: '“Anh muốn tự động dựng tường ngăn nội thất từ bản vẽ CAD mặt bằng của bên thiết kế gửi qua.”',
+        action: 'Thay vì cắm đầu viết code ngay, AI hỏi gọn 2 câu (dựng 1 tầng hay nhiều tầng? tên Layer có cố định không?), rồi so sánh 2 hướng: Tool bấm nút cố định (nhanh nhưng dễ lỗi khi đổi Layer) vs. AI thích ứng (đọc bản vẽ trước rồi dựng) — chờ anh bấm duyệt mới làm.',
+        result: 'Chốt đúng hướng trong 2 phút, tránh mất 3 tiếng viết công cụ sai mục đích.'
+      }
+    },
+    'tk-bim-grill-me': {
+      icon: '🔎',
+      en: {
+        group: '1. Think & Plan First',
+        title: 'BIM Grill-Me (Adversarial Critique)',
+        purpose: 'Stress-tests your plan like a strict senior BIM reviewer to catch hidden traps before execution.',
+        prompt: '“Challenge my plan to auto-join all beams and slabs on Level 3 before I run it.”',
+        action: 'AI spots 3 edge cases you almost overlooked: depressed bathroom slabs (-50 mm), sloped ramps, and existing beam tags that could lose their host reference when geometry re-joins.',
+        result: 'You exclude stepped/sloped zones upfront and run the batch join cleanly with zero broken tags.'
+      },
+      vi: {
+        group: '1. Tư Duy & Phản Biện',
+        title: 'Phỏng Vấn Phản Biện Chuyên Sâu (Grill-Me)',
+        purpose: 'Đóng vai người thẩm định kỹ tính để soi sớm điểm mù và rủi ro trước khi triển khai thật.',
+        prompt: '“Em phản biện giúp anh kế hoạch tự động Join toàn bộ dầm và sàn tầng 3 trước khi anh cho chạy.”',
+        action: 'AI chỉ ra ngay 3 trường hợp dễ sót: sàn âm nhà vệ sinh (-50 mm), ram dốc và các tag dầm có nguy cơ mất tham chiếu khi hình học bị Join lại.',
+        result: 'Anh loại trừ sẵn vùng sàn giật cấp/dốc và chạy Join hàng loạt mượt mà, không vỡ tag nào.'
+      }
+    },
+    'tk-cad-layer-profiler': {
+      icon: '🗂️',
+      en: {
+        group: '2. CAD ↔ Revit & Tools',
+        title: 'CAD Layer Profiler',
+        purpose: 'Inspects DWG/DXF drawings with varying layer conventions and maps layers, hatches, blocks, and text to Revit categories.',
+        prompt: '“Scan 2F_Plan.dwg and identify which layers correspond to grids, columns, beams, walls, doors, and hatches.”',
+        action: 'Reads entities via AutoCAD MCP or ezdxf (falling back to Revit ImportInstance if needed), outputs a Layer-to-BIM mapping table, and flags ambiguous layers for confirmation.',
+        result: 'Verified mapping table ready for modeling without hard-coding layer names.'
+      },
+      vi: {
+        group: '2. CAD ↔ Revit & Công Cụ',
+        title: 'Phân Loại Layer & Đối Tượng CAD',
+        purpose: 'Khảo sát bản vẽ DWG/DXF có cấu trúc Layer khác nhau và ánh xạ Layer, Hatch, Block, Text sang đúng nhóm cấu kiện Revit.',
+        prompt: '“Đọc file 2F_Plan.dwg và xác định layer nào là lưới trục, cột, dầm, tường, cửa và hatch.”',
+        action: 'Đọc dữ liệu qua AutoCAD MCP hoặc ezdxf (chuyển sang ImportInstance nếu chỉ có CAD Link trong Revit), xuất bảng ánh xạ Layer → Revit và đánh dấu các lớp chưa rõ để xác nhận.',
+        result: 'Có bảng Mapping chuẩn để dựng hình mà không cần sửa cứng tên Layer cho từng dự án.'
+      }
+    },
+    'tk-cad-link-manager': {
+      icon: '📍',
+      en: {
+        group: '2. CAD ↔ Revit & Tools',
+        title: 'CAD Link & Alignment Manager',
+        purpose: 'Links or imports CAD files into the target Revit view and coordinate position.',
+        prompt: '“Link 3F_Struct.dwg into view 3F Structural Plan, align to Grid X1–Y1, pin it, and assign Workset 99_Links_CAD.”',
+        action: 'Links the file (Current View Only), computes the offset at Grid X1–Y1 to align accurately, pins the link, assigns the CAD Workset, and hides unnecessary layers.',
+        result: 'CAD underlay placed on the correct view, aligned to project grids, and pinned.'
+      },
+      vi: {
+        group: '2. CAD ↔ Revit & Công Cụ',
+        title: 'Link / Import CAD Đúng View & Vị Trí',
+        purpose: 'Đưa file CAD vào đúng View và tọa độ chuẩn trong Revit, tránh lệch gốc hoặc rác file.',
+        prompt: '“Link file 3F_Struct.dwg vào view Mặt bằng kết cấu 3F, canh theo giao trục X1–Y1, ghim Pin và xếp vào Workset 99_Links_CAD.”',
+        action: 'Thực hiện Link CAD (Current View Only), tính độ lệch tọa độ tại giao điểm trục X1–Y1 để canh khớp vị trí, ghim Pin, gán Workset và ẩn các layer phụ.',
+        result: 'File CAD nằm đúng view, khớp tọa độ lưới trục và sẵn sàng để dựng hình.'
+      }
+    },
+    'tk-cad-to-revit-modeler': {
+      icon: '🏗️',
+      en: {
+        group: '2. CAD ↔ Revit & Tools',
+        title: 'CAD-to-Revit Layer Modeler',
+        purpose: 'Models Revit elements from mapped CAD layers in dependency order with controlled Family Type duplication.',
+        prompt: '“Model 2F columns, beams, walls, doors, and windows from the approved CAD layer mapping and duplicate missing sizes.”',
+        action: 'Normalizes CAD drift (±5 mm), lists new Family Types to duplicate (e.g., C_400x600, W_150, D_900x2200) for approval, then models in order: Levels → Grids → Columns → Beams → Walls → Doors/Windows.',
+        result: 'Native Revit elements built in dependency order with BEP-named duplicated types and no junk types.'
+      },
+      vi: {
+        group: '2. CAD ↔ Revit & Công Cụ',
+        title: 'Dựng Mô Hình Revit Từ Layer CAD',
+        purpose: 'Dựng cấu kiện Revit từ Layer CAD đã ánh xạ theo thứ tự phụ thuộc và tự Duplicate Family Type có kiểm soát.',
+        prompt: '“Dựng cột, dầm, tường, cửa đi và cửa sổ tầng 2 theo bảng Layer đã duyệt; kích thước nào chưa có thì Duplicate thêm.”',
+        action: 'Gom sai số nét CAD trong dung sai ±5 mm, trình bảng Type cần Duplicate mới (vd: C_400x600, W_150, D_900x2200) để duyệt trước, rồi dựng theo thứ tự: Levels → Grids → Cột → Dầm → Tường → Cửa.',
+        result: 'Mô hình dựng đúng thứ tự cấu kiện, tên Type theo chuẩn BEP và không phát sinh Type rác.'
+      }
+    },
+    'tk-bim-addin-master': {
+      icon: '🧩',
+      en: {
+        group: '2. CAD ↔ Revit & Tools',
+        title: 'Revit Tool & Add-in Master (Build & Upgrade)',
+        purpose: 'Builds new Revit API (Python / C#) tools and upgrades existing ones with multi-version Revit API (2022–2026+), rollback safety, and a mandatory live pilot test on 1 sample before packaging.',
+        prompt: '“Build a new Drawing Compare tool (Revit API) that compares two views to detect added, deleted, or moved elements — compatible with Revit 2022–2026.”',
+        action: 'Clarifies comparison rules (BoundingBox tolerance, null-geometry guards), runs a read-only pilot test on 1 real view pair inside the live Revit project first, then once verified accurate, packages the Revit API ribbon tool with multi-version Revit API helpers (ElementId.Value / .IntegerValue) and clean error handling.',
+        result: 'Production Drawing Compare button proven on live project views before packaging — stable across Revit versions with zero risk of corrupting the file.'
+      },
+      vi: {
+        group: '2. CAD ↔ Revit & Công Cụ',
+        title: 'Phát Triển & Nâng Cấp Tool Revit (Đa Phiên Bản)',
+        purpose: 'Xây mới và nâng cấp tool Revit API (Python / C#) tương thích Revit 2022–2026+, an toàn file và bắt buộc chạy thử 1 mẫu thật trên dự án trước khi đóng gói.',
+        prompt: '“Tạo mới tool Drawing Compare (Revit API) so sánh hai bản vẽ / phiên bản view để liệt kê cấu kiện thêm mới, bị xóa hoặc thay đổi vị trí — tương thích Revit 2022–2026.”',
+        action: 'Chốt rõ tiêu chí so sánh (BoundingBox, dung sai tọa độ, bỏ qua phần tử lỗi hình học), chạy thử trước trên 1 cặp view mẫu ngay trong dự án (chỉ đọc, không ảnh hưởng mô hình), xác nhận kết quả chuẩn rồi mới đóng gói thành nút bấm Revit API tương thích đa phiên bản (ElementId.Value / .IntegerValue).',
+        result: 'Nút bấm Drawing Compare đã được kiểm chứng thực tế trên dự án trước khi đóng gói — chạy ổn định trên nhiều phiên bản Revit, không gây lỗi hay hư hại file.'
+      }
+    },
+    'tk-revit-to-cad-exporter': {
+      icon: '📐',
+      en: {
+        group: '2. CAD ↔ Revit & Tools',
+        title: 'Batch Revit-to-CAD Exporter',
+        purpose: 'Applies saved Revit DWG Export Setups and exports multiple Sheets or Views to CAD in one batch run.',
+        prompt: '“Batch-export all 15 sheets from A-201 to A-215 to DWG using our standard mm Revit export setup.”',
+        action: 'Verifies the saved Revit DWGExportOptions (units, layer table, coordinates, Xref mode), validates all 15 sheets, and exports the full set to a dated subfolder in one pass.',
+        result: 'All 15 DWG sheets exported in a single run with consistent naming and Revit layer setup.'
+      },
+      vi: {
+        group: '2. CAD ↔ Revit & Công Cụ',
+        title: 'Xuất CAD Hàng Loạt Từ Revit',
+        purpose: 'Sử dụng thiết lập DWG Export Setup có sẵn trong Revit để xuất cùng lúc nhiều Sheet hoặc View sang CAD.',
+        prompt: '“Xuất hàng loạt 15 sheet mặt bằng từ A-201 đến A-215 sang DWG theo Revit Export Setup hệ mm có sẵn.”',
+        action: 'Kiểm tra bộ DWGExportOptions trong Revit (đơn vị, bảng Layer, tọa độ, chế độ Xref), xác nhận đủ 15 sheet và chạy xuất toàn bộ vào thư mục mới theo ngày trong một lần.',
+        result: 'Xuất xong 15 bản vẽ DWG đồng bộ thiết lập trong 1 lần chạy thay vì xuất lẻ từng sheet.'
+      }
+    },
+    'tk-fast-pdf-packaging': {
+      icon: '📄',
+      en: {
+        group: '2. CAD ↔ Revit & Tools',
+        title: 'Fast 2-Phase PDF Packaging (<20s)',
+        purpose: 'Eliminates manual re-printing and renaming whenever a few sheets in a large PDF set are revised.',
+        prompt: '“Only sheets A-204 and A-206 changed — update our 40-page submission PDF to Rev02.”',
+        action: 'Phase 1 exports just those 2 sheets at exact 100% scale (auto-hiding crop boxes). Phase 2 renames them automatically and swaps only pages 14 & 16 into a new Rev02 booklet.',
+        result: 'Updated 40-page Rev02 PDF ready in under 20 seconds (instead of 25 minutes re-printing everything).'
+      },
+      vi: {
+        group: '2. CAD ↔ Revit & Công Cụ',
+        title: 'Xuất & Đóng Gói Hồ Sơ PDF Tốc Độ Cao',
+        purpose: 'Xóa bỏ cảnh phải in lại và đổi tên thủ công cả bộ hồ sơ hàng chục trang chỉ vì sửa 1–2 tờ.',
+        prompt: '“Hôm nay chỉ sửa 2 tờ A-204 và A-206 — cập nhật giúp anh bộ hồ sơ 40 trang lên bản Rev02.”',
+        action: 'Pha 1 chỉ xuất đúng 2 tờ vừa sửa theo tỷ lệ 100% (tự ẩn khung cắt nháp). Pha 2 tự đổi tên chuẩn và tráo đúng trang 14 & 16 vào bản gộp Rev02 mới (giữ nguyên bản cũ).',
+        result: 'Hoàn tất bộ hồ sơ 40 trang bản Rev02 trong dưới 20 giây (thay vì 25 phút xuất lại từ đầu).'
+      }
+    },
+    'tk-revit-mcp-modeling': {
+      icon: '🧱',
+      en: {
+        group: '3. Revit MCP Operations',
+        title: 'Native Modeling & Workflow Optimization via MCP',
+        purpose: 'Evaluates the most effective Revit modeling method and builds native Revit elements via accurate multi-version Revit API in re-runnable stages.',
+        prompt: '“Compare the cleanest way to model the 3F mezzanine framing & slabs in Revit 2025, then build Grid A–D via MCP.”',
+        action: 'Queries existing levels, grids, and loaded families first → verifies Revit 2025 API signatures (`Floor.Create`, `ForgeTypeId`) → models native structural columns, beams, and closed-loop floor slab in staged 1-Undo transactions (avoiding DirectShape) and captures a 3D view for review.',
+        result: 'Clean native Revit geometry built accurately in minutes, fully scheduleable and taggable with zero duplicate elements.'
+      },
+      vi: {
+        group: '3. Vận Hành Revit MCP',
+        title: 'Dựng Hình & Tối Ưu Quy Trình Revit API Qua MCP',
+        purpose: 'Nghiên cứu phương án dựng hình Revit hiệu quả và tạo cấu kiện chuẩn Native Revit API đa phiên bản theo từng giai đoạn kiểm chứng trực quan.',
+        prompt: '“Đề xuất cách dựng sạch nhất cho hệ dầm sàn tầng lửng 3F trên Revit 2025, rồi dựng giúp anh khu trục A–D qua MCP.”',
+        action: 'Truy vấn cao độ, lưới trục và Family đang có trước → tra cứu chuẩn Revit 2025 API (`Floor.Create`, `ForgeTypeId`) → dựng cột, dầm và sàn native theo từng pha 1 bước Ctrl+Z (hạn chế DirectShape) rồi chụp ảnh view 3D kiểm tra.',
+        result: 'Cấu kiện dựng chuẩn Native Revit, thống kê khối lượng và gắn tag chuẩn xác mà không phát sinh đối tượng trùng.'
+      }
+    },
+    'tk-revit-rebar-automation': {
+      icon: '🔩',
+      en: {
+        group: '3. Revit MCP Operations',
+        title: 'Structural Rebar Automation & Visibility Control',
+        purpose: 'Automates rebar placement by valid host and concrete cover, configures 3D/2D Solid/Unobscured visibility states, and audits reinforcement quality.',
+        prompt: '“Place stirrups (D10@150) and longitudinal bars (8D20) on Column C1 along Grid 1, then set Solid & Unobscured visibility in 3D_Rebar_QA.”',
+        action: 'Validates `RebarHostData`, concrete cover, and loaded `RebarBarType`/`RebarShape` → pilots 1 column first for visual check → generates rebar sets with `Partition` marks and applies `SetSolidInView` + `SetUnobscuredInView` on `3D_Rebar_QA`.',
+        result: 'Consistent, clash-free column reinforcement visible clearly in 3D QA views and ready for Bar Bending Schedules.'
+      },
+      vi: {
+        group: '3. Vận Hành Revit MCP',
+        title: 'Dựng & Kiểm Soát Cốt Thép (Rebar Automation)',
+        purpose: 'Tự động dựng cốt thép đúng Host và lớp bảo vệ, bật hiển thị Solid/Unobscured trên view 3D/2D và kiểm tra lỗi cốt thép.',
+        prompt: '“Bố trí thép đai D10@150 và thép chủ 8D20 cho cột C1 dọc trục 1, đồng thời bật hiển thị Solid & Unobscured trong view 3D_Rebar_QA.”',
+        action: 'Kiểm tra Host hợp lệ (`RebarHostData`), lớp bê tông bảo vệ và loại thanh thép đang có → chạy mẫu trước trên 1 cột để kiểm chứng → bố trí đồng loạt kèm tham số `Partition` và áp `SetSolidInView` + `SetUnobscuredInView` cho view 3D.',
+        result: 'Cốt thép đúng lớp bảo vệ, hiển thị sắc nét trên view 3D kiểm tra và đồng bộ dữ liệu cho bảng thống kê thép.'
+      }
+    },
+    'tk-revit-data-schedule': {
+      icon: '📋',
+      en: {
+        group: '3. Revit MCP Operations',
+        title: 'Parameter Management & QTO Schedules',
+        purpose: 'Audits missing/inconsistent parameters, runs dry-run verified bulk updates, and builds or validates ViewSchedules for quantity take-off.',
+        prompt: '“Audit missing Fire Rating parameters on 2F doors, update them by Door Type, and create a grouped Door QTO Schedule.”',
+        action: 'Scans all 2F doors via `FilteredElementCollector` → presents a before/after Diff table (separating Instance vs. Type parameters and skipping ReadOnly/locked items) → applies approved updates in 1 Transaction and builds the sorted `ViewSchedule`.',
+        result: '100% consistent door parameter data and a clean QTO schedule ready for submission in under a minute.'
+      },
+      vi: {
+        group: '3. Vận Hành Revit MCP',
+        title: 'Quản Lý Thông Số Parameter & Bảng Thống Kê QTO',
+        purpose: 'Rà soát thiếu/sai Parameter, gán đồng loạt có bảng xem trước (Diff) và tạo/đối chiếu bảng thống kê khối lượng ViewSchedule.',
+        prompt: '“Rà soát cửa tầng 2 còn thiếu thông số Fire Rating, cập nhật đồng loạt theo Type và lập bảng thống kê cửa theo tầng.”',
+        action: 'Quét toàn bộ cửa tầng 2 bằng `FilteredElementCollector` → trình bảng so sánh trước/sau (tách bạch Instance/Type, bỏ qua tham số ReadOnly) → ghi cập nhật trong 1 bước Ctrl+Z và dựng `ViewSchedule` có nhóm & tổng số lượng.',
+        result: 'Dữ liệu tham số đồng bộ tuyệt đối và có ngay bảng thống kê QTO sạch chuẩn trong chưa đầy 1 phút.'
+      }
+    },
+    'tk-revit-view-visibility': {
+      icon: '👁️',
+      en: {
+        group: '3. Revit MCP Operations',
+        title: 'View Management & Visibility Diagnostics',
+        purpose: 'Controls View Templates, View Filters, Section Boxes, parameter-based QA color overrides, and diagnoses why elements are hidden in any view.',
+        prompt: '“Why are structural beams not visible in view 3F_Coordination_Plan, and highlight beams by section size in a 3D QA copy?”',
+        action: 'Runs the 7-point invisibility check (pinpointing a View Filter hiding Structural Framing + View Range Bottom offset) → reports exact fix without breaking the View Template → creates a 3D Section Box copy color-coded by beam size and captures a snapshot.',
+        result: 'Root visibility cause diagnosed in seconds instead of manually checking dozens of Visibility/Graphics tabs.'
+      },
+      vi: {
+        group: '3. Vận Hành Revit MCP',
+        title: 'Kiểm Soát Hiển Thị & Chẩn Đoán View',
+        purpose: 'Quản lý View Template, View Filter, Section Box, tô màu QA theo tham số và chẩn đoán nhanh nguyên nhân cấu kiện bị ẩn.',
+        prompt: '“Kiểm tra giúp anh vì sao dầm kết cấu không hiện trên view 3F_Coordination_Plan, đồng thời tạo bản sao 3D tô màu dầm theo tiết diện.”',
+        action: 'Chạy quy trình chẩn đoán 7 nguyên nhân (phát hiện đúng View Filter đang ẩn dầm + giới hạn View Range) → báo phương án xử lý mà không làm vỡ View Template → tạo view 3D Section Box tô màu theo tiết diện và chụp ảnh kiểm chứng.',
+        result: 'Tìm ra đúng nguyên nhân ẩn cấu kiện trong vài giây thay vì dò tay từng bảng Visibility/Graphics.'
+      }
+    },
+    'tk-revit-sheet-annotation': {
+      icon: '🏷️',
+      en: {
+        group: '3. Revit MCP Operations',
+        title: '2D Sheets, Auto-Tagging & Smart Dimensions',
+        purpose: 'Automates sheet creation, aligned viewport placement, duplicate-free batch tagging, and multi-chain dimensioning with narrow-gap text offset.',
+        prompt: '“Place 2F & 3F Plans onto A1 sheets, tag all untagged doors, and dimension grids + columns with clean narrow-gap text spacing.”',
+        action: 'Verifies viewport availability and titleblock type → aligns multi-floor viewports identically → skips already-tagged doors to avoid overlaps → creates spaced dimension chains with alternating text offsets on tight gaps and captures the sheet for review.',
+        result: 'Consistent, readable 2D construction sheets produced rapidly with zero duplicate tags or colliding dimension numbers.'
+      },
+      vi: {
+        group: '3. Vận Hành Revit MCP',
+        title: 'Dàn Trang 2D, Rải Tag & Dim Thông Minh',
+        purpose: 'Tự động tạo Sheet, căn chỉnh Viewport đồng bộ giữa các tầng, rải Tag không trùng lặp và tạo chuỗi Dim tự tách chữ khe hẹp.',
+        prompt: '“Đặt mặt bằng tầng 2 & 3 lên Sheet A1 khớp vị trí, gắn Tag các cửa còn thiếu và rải Dim trục + cột tự tách chữ chỗ khe hẹp.”',
+        action: 'Kiểm tra trạng thái Viewport và khung tên → căn đồng trục vị trí các mặt bằng → tự bỏ qua cửa đã có Tag → tạo chuỗi Dim chuẩn khoảng cách giấy, kéo tách chữ số ở khe hẹp rồi chụp ảnh Sheet kiểm tra.',
+        result: 'Hồ sơ 2D đồng bộ, sạch nét như vẽ tay, không còn lỗi trùng Tag hay chữ số Dim đè nhau.'
+      }
+    },
+    'tk-revit-family-editor': {
+      icon: '🧰',
+      en: {
+        group: '3. Revit MCP Operations',
+        title: 'Revit Family & Type Editor',
+        purpose: 'Opens loadable families via EditFamily, adds standardized parameters and formulas, generates BEP-named types, flex-tests geometry, and reloads safely.',
+        prompt: '“Add a Fire_Rating Shared Parameter and create 3 standard sizes (900, 1000, 1200 mm) in family M_Single-Flush, then reload.”',
+        action: 'Opens `M_Single-Flush` in memory (`EditFamily`) → adds the Shared Parameter via `ForgeTypeId` → creates the 3 BEP types → flex-tests geometry across min/max sizes with zero constraint warnings → confirms overwrite policy before reloading into the project.',
+        result: 'Standardized, flex-tested family types loaded back cleanly with zero broken instances or constraint errors.'
+      },
+      vi: {
+        group: '3. Vận Hành Revit MCP',
+        title: 'Chỉnh Sửa Family & Chuẩn Hóa Type (.rfa)',
+        purpose: 'Mở Family trực tiếp từ dự án bằng EditFamily, bổ sung Parameter/công thức, tạo hàng loạt Type chuẩn, kiểm thử flex hình học và nạp lại an toàn.',
+        prompt: '“Bổ sung Shared Parameter Fire_Rating và tạo thêm 3 kích thước chuẩn (900, 1000, 1200 mm) cho Family M_Single-Flush rồi nạp lại vào dự án.”',
+        action: 'Mở Family bằng `EditFamily` → thêm tham số chuẩn `ForgeTypeId` → tạo 3 Type theo quy ước BEP → kiểm thử flex hình học ở kích thước nhỏ nhất/lớn nhất không phát sinh cảnh báo → chốt chế độ ghi đè trước khi `LoadFamily`.',
+        result: 'Family chuẩn hóa xong và nạp lại mô hình mượt mà, không làm vỡ ràng buộc hay lỗi các cấu kiện đang đặt sẵn.'
+      }
+    },
+    'tk-bim-standards-auditor': {
+      icon: '✅',
+      en: {
+        group: '4. QA/QC & Drawings',
+        title: 'BIM Standards Auditor (QA/QC)',
+        purpose: 'Checks your Revit model against a structured BIM quality checklist before handover or quantity take-off.',
+        prompt: '“Audit our 4F Structural model before tomorrow’s client handover.”',
+        action: 'AI runs a read-only check: flags 3 walls with reversed Beam–Slab join priority, 1 unpinned CAD link, and 2 overlapping slabs — then highlights all 6 Element IDs in a QA 3D view.',
+        result: 'You spot and fix all 6 issues in 5 minutes and deliver a clean, compliant BIM model.'
+      },
+      vi: {
+        group: '4. Kiểm Soát & Đọc Bản Vẽ',
+        title: 'Kiểm Toán Quy Chuẩn Mô Hình BIM (QA/QC)',
+        purpose: 'Rà soát nhanh toàn bộ lỗi chuẩn BIM trước khi giao nộp hồ sơ hoặc bóc tách khối lượng.',
+        prompt: '“Kiểm tra giúp anh mô hình Kết cấu tầng 4 theo checklist QA/QC trước khi nộp khách hàng ngày mai.”',
+        action: 'AI chạy kiểm tra chỉ-đọc: phát hiện 3 vị trí sai thứ tự giao cắt Dầm–Sàn, 1 file CAD quên ghim (Pin) và 2 tấm sàn chồng nhau — tô sáng đúng 6 Element ID trên view 3D QA.',
+        result: 'Anh xử lý gọn cả 6 lỗi trong 5 phút và bàn giao mô hình sạch chuẩn.'
+      }
+    },
+    'tk-visual-drawing-inspector': {
+      icon: '🖼️',
+      en: {
+        group: '4. QA/QC & Drawings',
+        title: 'Technical Drawing Analysis',
+        purpose: 'Reads technical drawings from engineer-provided screenshots and summarizes key modeling parameters clearly.',
+        prompt: '(Pastes a screenshot of a restroom wall section & notes) “Summarize the modeling specs for wall W-03.”',
+        action: 'Extracts 4 key items from the drawing: Location (2F, Grid B–C), Material (ALC 100 + ceramic tile), Dimensions (125 mm thick, -50 mm floor drop), and Construction Note (300 mm waterproofing upturn). Flags missing ceiling height instead of guessing.',
+        result: 'Accurate modeling parameters extracted in seconds while keeping raw project files private.'
+      },
+      vi: {
+        group: '4. Kiểm Soát & Đọc Bản Vẽ',
+        title: 'Phân Tích Bản Vẽ Kỹ Thuật',
+        purpose: 'Đọc bản vẽ kỹ thuật từ ảnh chụp kỹ sư cung cấp và tóm tắt nhanh các thông số cần để dựng mô hình.',
+        prompt: '(Dán ảnh chụp mặt cắt chi tiết tường WC kèm ghi chú) “Tổng hợp thông số để dựng tường mã W-03.”',
+        action: 'Bóc tách rõ 4 mục: Vị trí (Tầng 2, trục B–C), Vật liệu (tường ALC 100 + gạch ốp), Kích thước (dày 125 mm, hạ cốt sàn -50 mm) và Ghi chú thi công (chống thấm vén chân tường 300 mm). Phần cao độ trần bị thiếu sẽ báo cần bổ sung thay vì tự đoán.',
+        result: 'Có đủ thông số dựng hình trong vài giây và giữ bảo mật hồ sơ dự án gốc trên máy.'
+      }
+    },
+    'tk-technical-rfi-communicator': {
+      icon: '📊',
+      en: {
+        group: '5. Comms & Team Safety',
+        title: 'Technical Email & Visual RFI Slides',
+        purpose: 'Turns drawing conflicts into clear visual RFI slides and concise draft emails in minutes.',
+        prompt: '(Pastes 2 views showing a 200 mm beam headroom clash between A-204 & S-204) “Prepare an RFI slide and short email.”',
+        action: 'AI builds a 1-page visual RFI slide with red boxes on both drawings, a 1-sentence confirmation question + recommended fix, and a polite 4-line email draft (never auto-sent).',
+        result: 'The consultant grasps the clash immediately and replies “Approved as proposed” — done in 2 minutes instead of 40.'
+      },
+      vi: {
+        group: '5. Giao Tiếp & An Toàn',
+        title: 'Soạn Mail Kỹ Thuật & Slide RFI Trực Quan',
+        purpose: 'Biến xung đột bản vẽ phức tạp thành Slide hỏi đáp trực quan và mail nháp súc tích trong vài phút.',
+        prompt: '(Dán 2 ảnh chụp cao độ đáy dầm lệch nhau 200 mm giữa A-204 và S-204) “Làm giúp anh Slide RFI và mail nháp gửi bên Kết cấu.”',
+        action: 'AI dựng Slide 1 trang khoanh đỏ rõ 2 bản vẽ đối chiếu, đặt 1 câu hỏi xác nhận kèm phương án đề xuất sẵn, và soạn 4 dòng mail ngắn gọn ở dạng bản nháp (Draft).',
+        result: 'Bên thiết kế nắm rõ vấn đề ngay và chốt “Đồng ý theo đề xuất” — rút ngắn từ 40 phút xuống còn 2 phút.'
+      }
+    },
+    'tk-daily-schedule-assistant': {
+      icon: '📅',
+      en: {
+        group: '5. Comms & Team Safety',
+        title: 'Daily Schedule & Gantt Progress Assistant',
+        purpose: 'Converts 2 lines of quick notes into clean daily plans and end-of-day Gantt updates.',
+        prompt: '“3F beams 80% done, spent 2h on urgent basement RFI; tomorrow finish 3F and export A-206 PDF.”',
+        action: 'AI outputs a clean table separating Planned Work (3F beams: 80%) from Unplanned Work (Urgent RFI: 2h) plus tomorrow’s top 3 priorities — never silently editing the shared team sheet.',
+        result: 'Clear, transparent daily progress report ready to paste into the Gantt board in 15 seconds.'
+      },
+      vi: {
+        group: '5. Giao Tiếp & An Toàn',
+        title: 'Quản Lý Kế Hoạch & Báo Cáo Tiến Độ Gantt',
+        purpose: 'Biến 2 dòng ghi chú nhanh thành bảng kế hoạch sáng và báo cáo tiến độ cuối ngày chuẩn chỉnh.',
+        prompt: '“Dầm tầng 3 xong 80%, mất 2 tiếng xử lý RFI tầng hầm gấp; mai chốt nốt tầng 3 và xuất PDF A-206.”',
+        action: 'AI lập bảng tách bạch rõ Việc đúng kế hoạch (Dầm tầng 3: 80%) và Việc phát sinh chen ngang (RFI gấp: 2h) kèm 3 ưu tiên sáng mai — tuyệt đối không ghi ngầm vào file bảng chung của công ty.',
+        result: 'Báo cáo tiến độ rõ ràng, minh bạch trong 15 giây, copy dán vào bảng Gantt cực an toàn.'
+      }
+    },
+    'tk-central-model-guard': {
+      icon: '🔒',
+      en: {
+        group: '5. Comms & Team Safety',
+        title: '4-Layer Central Model Worksharing Guard',
+        purpose: 'Keeps multi-user Revit Central Models 100% safe from ownership conflicts and accidental syncs.',
+        prompt: '“Model 3F interior walls (Grid 1–5) on Workset 03_AR_Interior inside our shared Central Model.”',
+        action: 'AI checks ownership first → skips 2 walls currently held by a teammate (lists their IDs for you) → builds the remaining 18 walls on 03_AR_Interior in a single Ctrl+Z group → stops on your Local File without syncing.',
+        result: 'Zero conflicts with teammates; you inspect 3F visually first, then click Sync yourself.'
+      },
+      vi: {
+        group: '5. Giao Tiếp & An Toàn',
+        title: '4 Lớp Bảo Vệ Mô Hình Tổng (Central Model Guard)',
+        purpose: 'Giúp chạy AI trên file tổng nhiều người làm chung mà không tranh quyền cấu kiện hay đồng bộ lỗi.',
+        prompt: '“Dựng tường ngăn tầng 3 (trục 1–5) vào Workset 03_AR_Interior trên file tổng nhóm.”',
+        action: 'AI kiểm tra quyền sở hữu trước → tự bỏ qua 2 bức tường đồng nghiệp đang giữ (liệt kê rõ ID cho anh biết) → dựng 18 tường còn lại vào đúng Workset trong 1 bước Ctrl+Z → dừng tại máy anh, cấm tự Sync.',
+        result: 'Không đụng chạm phần việc đồng nghiệp; anh kiểm tra bằng mắt xong rồi mới tự tay bấm Đồng bộ.'
+      }
+    }
+  };
+
+  let activeSkillId = null;
+
+  function renderSkillModal(skillId) {
+    const data = SKILL_DETAILS[skillId];
+    if (!data) return;
+    const isVi = currentLang === 'vi';
+    const d = isVi ? data.vi : data.en;
+
+    document.getElementById('smIcon').textContent = data.icon;
+    document.getElementById('smTitle').textContent = d.title;
+    document.getElementById('smGroup').textContent = d.group;
+    document.getElementById('smSlug').textContent = skillId;
+
+    document.getElementById('smBody').innerHTML = `
+      <div class="sm-section">
+        <div class="sm-label">${isVi ? '🎯 Mục đích' : '🎯 Purpose'}</div>
+        <p class="sm-purpose">${d.purpose}</p>
+      </div>
+      <div class="sm-section">
+        <div class="sm-label">${isVi ? '💬 Ví dụ thực tiễn' : '💬 Real-World Example'}</div>
+        <div class="sm-example-card">
+          <div class="sm-ex-step prompt">
+            <div class="sm-ex-tag">${isVi ? '🧑‍💻 Kỹ sư giao việc' : '🧑‍💻 Engineer Prompt'}</div>
+            <p class="sm-ex-text">${d.prompt}</p>
+          </div>
+          <div class="sm-ex-step action">
+            <div class="sm-ex-tag">${isVi ? '🤖 AI thực hiện' : '🤖 What AI Does'}</div>
+            <p class="sm-ex-text">${d.action}</p>
+          </div>
+          <div class="sm-ex-step result">
+            <div class="sm-ex-tag">${isVi ? '✨ Kết quả thực tế' : '✨ Practical Outcome'}</div>
+            <p class="sm-ex-text">${d.result}</p>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const ghLink = document.getElementById('smGhLink');
+    ghLink.href = SKILL_REPO_BASE + skillId + '/SKILL.md';
+    ghLink.textContent = isVi ? '🔗 Xem SKILL.md trên GitHub' : '🔗 View SKILL.md on GitHub';
+    document.getElementById('smCloseBtn').textContent = isVi ? 'Đóng' : 'Close';
+    document.querySelectorAll('.sm-lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.smLang === currentLang);
+    });
+  }
+
+  function openSkillModal(skillId) {
+    if (!SKILL_DETAILS[skillId]) return;
+    activeSkillId = skillId;
+    renderSkillModal(skillId);
+    document.getElementById('skillModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSkillModal() {
+    const modal = document.getElementById('skillModal');
+    if (!modal.classList.contains('active')) return;
+    modal.classList.remove('active');
+    activeSkillId = null;
+    if (!document.getElementById('lightbox').classList.contains('active')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  // Click anywhere on a skill leaf (or its Details pill) to open modal
+  document.querySelectorAll('.mm-leaf[data-skill]').forEach(el => {
+    el.addEventListener('click', () => openSkillModal(el.dataset.skill));
+  });
+
+  // Click outside modal card (on darkened backdrop) to close
+  document.getElementById('skillModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeSkillModal();
+  });
+</script>
+
+</body>
+</html>
